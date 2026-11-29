@@ -1,6 +1,6 @@
 # Reverse proxy, API key and debugging export
 
-This page covers four things beside the Plex connection: running Agregarr behind a reverse proxy, the API key, the `/api-docs` page and **Export Debugging Information**. The proxy and API key settings are under **Settings > General**.
+This page covers five things beside the Plex connection: running Agregarr behind a reverse proxy, the API key, who can sign in, the `/api-docs` page and **Export Debugging Information**. The proxy, API key and sign-in settings are under **Settings > General**.
 
 ## Run Agregarr behind a reverse proxy
 
@@ -33,7 +33,7 @@ A reverse proxy gives Agregarr an address such as `https://agregarr.example.com`
 
     ![Settings > General on a phone](../images/reverse-proxy-api-general-phone.png)
 
-Fetching a list's title in the Add Collection form streams the result to the browser as server-sent events. If it never finishes behind your proxy, turn off response buffering for Agregarr in the proxy's settings.
+When you fetch a list's title in the Add Collection form, Agregarr streams the result to the browser as server-sent events. If it never finishes behind your proxy, turn off response buffering for Agregarr in the proxy's settings.
 
 ### Enable Proxy Support
 
@@ -71,7 +71,7 @@ Everything Agregarr's web pages do goes through its API. You can call the API yo
 
 ### API Key
 
-**Settings > General**, first field. The key is masked and only shown to the admin. Two icon buttons sit beside it. The first copies the key and the second regenerates it. Neither has a label.
+**Settings > General**, first field. The key is masked and only shown to the admin. Three icon buttons sit beside it. The first shows or hides the key, the second copies it and the third regenerates it. None has a label.
 
 Send the key in an `X-Api-Key` header to `http://YOUR_SERVER:7171/api/v1/`. Put the key in an `AGREGARR_API_KEY` environment variable first, then this command checks that it works:
 
@@ -79,19 +79,29 @@ Send the key in an `X-Api-Key` header to `http://YOUR_SERVER:7171/api/v1/`. Put 
 curl -H "X-Api-Key: $AGREGARR_API_KEY" http://YOUR_SERVER:7171/api/v1/status/health
 ```
 
-A request using the key acts as the first admin account. Add an `X-API-User` header with another user's ID to act as that user.
-<!-- OPEN: M1: Settings routes only check that a user is signed in, so the key is returned to any signed-in user, not only the admin -->
+A request using the key acts as the first admin account. Add an `X-API-User` header with another user's ID to act as that user. Agregarr refuses it for a user who isn't ticked under [Allowed Plex Users](#allowed-plex-users).
+<!-- OPEN: M1: Settings routes only check that a user is signed in (server/routes/index.ts:193), so the key is returned to any signed-in user (the owner or anyone ticked under Allowed Plex Users), not only the admin -->
 
 ### Regenerate the key
 
-Click the second icon beside **API Key**. There is no confirmation. A toast says "New API key generated successfully!" and the old key stops working straight away. Anything using the old key, such as a script, gets "Authentication required" until you give it the new key.
+Click the third icon beside **API Key**. There's no confirmation. A toast says "New API key generated successfully!" and the old key stops working straight away. Anything using the old key, such as a script, gets "Authentication required" until you give it the new key.
+
+## Allowed Plex Users
+
+Only the server owner can sign in to Agregarr by default. **Allowed Plex Users** is a list of check boxes in **Settings > General**, below **Exclude from Ordering (Plex Label)**. It lists every other Plex user on your server. Tick anyone who should also sign in. The tip beside it reads "Only the server owner can sign in by default. Tick any other Plex user who should also have access to Agregarr; they will be able to manage collections and overlays. Unticked users cannot sign in."
+
+Click **Save Changes** to apply your ticks. Where there's nobody to tick, the list reads "No other Plex users have access to your server." If Agregarr couldn't read the list from plex.tv, it reads "Could not load the Plex user list." Someone who isn't allowed sees "Access denied." when they try to sign in.
+
+- A ticked user still needs access to your Plex server. Agregarr checks that at sign-in and again while they're signed in, caching the answer for an hour. Removing someone's share ends their session after that.
+- Unticking someone blocks them at once. Their account stays, but it can't sign in or use the API until you tick it again.
+- On the first start after upgrading to a release with this list, users who already had a Plex ID were ticked once so nobody lost access. Users you untick afterwards stay unticked, and a fresh install starts with an empty list.
+- Agregarr matches a sign-in to an account by Plex ID. It uses the email address only for an account that has no Plex ID yet and never replaces an existing Plex ID.
 
 ## The API docs page
 
 Agregarr serves its API reference at `http://YOUR_SERVER:7171/api-docs`. It's a Swagger page that lists every endpoint, with a **Try it out** button on each one. Agregarr doesn't link to it, so type the address directly.
 
 The page opens without signing in. Calls made from it still need your API key or a signed-in session. The **Servers** box at the top starts as `http://localhost:7171`. Change its `server` value to the address where you opened the page. Otherwise, **Try it out** calls your own computer.
-<!-- OPEN: M8: the spec documents /auth/local, which has no server route -->
 
 ## Export Debugging Information
 

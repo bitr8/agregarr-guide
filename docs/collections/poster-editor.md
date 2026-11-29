@@ -24,7 +24,11 @@ Agregarr starts with three templates: **Default Agregarr Template**, **Person Sp
 
 ### Saved Posters
 
-Finished posters and designs you've saved. The number beside the tab name shows how many there are. The line under the tabs reads "View and manage your saved collection posters". An empty grid says "No saved posters found".
+Finished posters and designs you've saved. The number beside the tab name shows how many there are. The line under the tabs reads "View and manage your saved collection posters". An empty grid says "No saved posters found" and "Create your first poster to get started".
+
+### Create New Poster
+
+Opens the editor in **Create Poster** mode with a blank poster. It sits at the right of the tab bar while **Saved Posters** is open and in the empty grid. Saving stores the design under **Saved Posters**. The collection form's **Select Poster** doesn't offer designs, because it only lists image files.
 
 ### Create Template
 
@@ -38,8 +42,7 @@ A menu with three entries, only shown on **Collection Templates**. **Import Temp
 
 Loads a template ZIP created by **Export**. The ZIP can contain up to 100 files and be up to 50 MB once unpacked. If a template has the same name as an existing one, Agregarr imports it as "Name (1)". It arrives as a new template and doesn't become the default.
 
-Pictures and icons in the ZIP are copied to the server. The imported template doesn't link to them correctly, so those elements are empty. Open the editor and choose each picture or icon again after importing.
-<!-- OPEN: NEW: importing a template with its own pictures or icons maps their paths to icon ids instead of the /api/v1/posters/icons/user/FILE paths the renderer reads (uploads.ts:315-340, 367-385; posterGeneration.ts:1280), so those elements render empty -->
+Pictures and icons in the ZIP are copied into the `icons` folder and the imported template points at them, so its picture and icon elements keep their images. An icon and a picture with the same file name don't collide.
 
 ### Import Source Colors
 
@@ -47,8 +50,7 @@ Loads a `source_colors.json` file and replaces the colours for every source incl
 
 ### Export Source Colors
 
-Intended to download every source's colours as `source_colors.json`. Right now, the downloaded file contains only the default colour scheme. **Import Source Colors** rejects that file even though the toast reads "Source colors exported successfully".
-<!-- OPEN: NEW: Export Source Colors downloads one default colour scheme instead of the export file, because GET /source-colors/:sourceType is registered before GET /source-colors/export (sourceColors.ts:36 and :141) -->
+Downloads every source's colours as `source_colors.json`, ready for **Import Source Colors** on another server. The toast reads "Source colors exported successfully".
 
 ## Template cards
 
@@ -143,8 +145,6 @@ Draws the canvas using one of your real collections, grouped by library. Entries
 <!-- OPEN: Q9 preview collection that has not synced answers 404 and the tiles load forever with no message -->
 
 This only changes the preview. The hint reads "Choose a collection to see how your template will look with real data. This is for preview only - templates save as reusable designs." With no collection selected, every element appears.
-
-When you open the editor from **Create New Poster** on a collection's form, the preview starts with that collection selected.
 
 ### Preview Value
 

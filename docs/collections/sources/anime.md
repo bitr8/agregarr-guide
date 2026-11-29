@@ -52,7 +52,8 @@ Default: none. Builds the collection from an AniList member's list or a search p
 Default: empty, and required. It accepts two kinds of address.
 
 **A member's list.** Use `https://anilist.co/user/username/animelist/listname`. The last part is the list's name on AniList, such as a custom list you made or a status list like Watching.
-<!-- OPEN: NEW: AniList addresses without /user/ (https://anilist.co/animelist/listname, /list/name, /anime/ID) pass the form's check and the form's own example, but the sync returns no items -->
+
+Addresses without `/user/` in them, such as `https://anilist.co/animelist/listname` or an anime page like `https://anilist.co/anime/12345`, are refused. A collection saved earlier with one of those addresses keeps its settings but fails the address check the next time you edit it.
 
 **A search page.** Copy the address from AniList's search page. For example, `https://anilist.co/search/anime/this-season`. These shortcuts work after `/search/anime/`:
 
@@ -74,25 +75,23 @@ Click it after pasting an address. Agregarr reads the page's name and uses it to
 **How it refreshes and limits:**
 
 - Charts and search pages are read 50 entries at a time, up to 10,000 entries. Agregarr stops early once enough results match your library to fill **Max Items**.
-- A member's list is capped at the first 50 entries that suit your library.
-<!-- OPEN: NEW: AniList member lists are cut to 50 entries (slice at perPage) while charts and search pages paginate -->
+- A member's list is read in full. Agregarr fetches all of that member's lists together, 500 entries at a time, up to 20 requests (10,000 entries across all their lists). Entries that repeat across requests are counted once. If the 20-request limit cuts the lists short, Agregarr logs a warning.
 - The mapping file loads during the first sync after a restart, then refreshes every 12 hours. If AniList can't be reached, the sync shows an error.
 
 **If it didn't work:**
 
-- "Invalid AniList URL format" means the address isn't a member list, a `/list/` address, a search page or an anime page.
+- "Invalid AniList URL format" means the address isn't a member list or a search page. Anime page addresses aren't accepted.
 - "Could not fetch AniList list title" means AniList didn't answer. Click **Validate** again.
-- If Agregarr can't read an address, it creates an empty collection rather than showing an error.
+- If a collection saved earlier has an address Agregarr can't read, the sync creates an empty collection rather than showing an error.
 - A list containing only shows stays empty in a movie library. A list containing only movies stays empty in a TV library. Pick the matching library.
 
 ## MyAnimeList
 
 **What it gives you:** a collection built from one of MyAnimeList's top anime charts.
 
-**Needs:** a MyAnimeList Client ID. Open **Settings > Sources**, find **MyAnimeList Settings** and paste the ID into **MyAnimeList API Key**. The field says API Key, but it expects your application's Client ID. Click **Test Connection**, then **Save Changes**.
+**Needs:** a MyAnimeList Client ID. Open **Settings > Sources**, find **MyAnimeList Settings** and paste the ID into **MyAnimeList Client ID**. Click **Test Connection**, then **Save Changes**.
 
 Create an API application on MyAnimeList's API page to get one. The tip under the field lists the settings to use, including **Web** as the app type, `http://localhost/` as the redirect address, and the **Non-Commercial** and **Hobbyist** choices. Copy the **Client ID** from the application.
-<!-- OPEN: M7 -->
 
 **Works with:** movies and TV. Movie libraries get MyAnimeList's movie entries. TV libraries get TV, OVA, ONA and special entries. Music entries are dropped.
 
@@ -137,8 +136,7 @@ Default: none. Anime ranked by member count.
 
 Default: none. Anime ranked by the number of members who favourited it.
 
-You can also use MyAnimeList as a source in **Multiple Sources**. Only six of the eight charts are offered there. **Most Popular Anime** and **Most Favorited Anime** are missing.
-<!-- OPEN: M9 -->
+You can also use MyAnimeList as a source in **Multiple Sources**. All eight charts are offered there.
 
 **How it refreshes and limits:**
 

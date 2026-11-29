@@ -69,8 +69,7 @@ When **Auto-generate Collection posters** is unticked, the form shows one dashed
 
 Click a box to open **Select Poster**. Once a box contains a poster, it shows the image with a pencil for changing it and a cross for removing it when you hover.
 
-The hint reads "Upload custom poster images for each selected library. Posters will be applied to Plex collections during the next sync." Removing a poster stops Agregarr from applying it. Plex's earlier poster isn't restored and the file isn't deleted.
-<!-- OPEN: NEW: the toast on removal says "Poster will be removed on next collection sync" (PosterUploadSection.tsx:14) but no code removes the poster from Plex or deletes the file; upstream docs make the same claim -->
+The hint reads "Upload custom poster images for each selected library. Posters will be applied to Plex collections during the next sync." Removing a poster stops Agregarr from applying it once you save. The toast reads "Poster removed. Save to apply; a poster already applied in Plex stays until you change it there." Plex's earlier poster isn't restored and the file isn't deleted.
 
 ### Select Poster
 
@@ -78,14 +77,13 @@ The poster picker for one library is titled "Select Poster for" followed by the 
 
 Click a poster to use it for this library. Hover over one to show the trash icon, which deletes the file. If Agregarr has no stored posters, the picker says "No posters available".
 
-It has three buttons: **Create New Poster**, **Upload New Poster** and **Add from URL**.
+It has two buttons: **Upload New Poster** and **Add from URL**. The list only shows image files, so posters you've designed in the editor don't appear in it.
 
 ### Create New Poster
 
-Opens the poster editor in **Create Poster** mode, with a preview using this collection's name and type. Saving stores the design under **Saved Posters**. It doesn't create an image or select the design for this library, so the poster slot stays empty.
+This button isn't in **Select Poster** any more. **Create New Poster** now sits in the header of **Posters > Collection Posters > Saved Posters**, and in its empty state. See [Poster editor](../poster-editor.md#saved-posters).
 
-Use **Upload New Poster** or **Add from URL** to put a poster on the collection. See [Poster editor](../poster-editor.md).
-<!-- OPEN: NEW: Create New Poster saves a design record with no image file and never selects it (PosterSelectionPopover.tsx:391-405 reads savedPoster.imagePath, which POST /api/v1/posters/saved never returns; nothing renders a saved design to config/posters) -->
+To put a poster on a collection, use **Upload New Poster** or **Add from URL**.
 
 ### Upload New Poster
 

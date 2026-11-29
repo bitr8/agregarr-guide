@@ -25,7 +25,7 @@ In **Overlay Output Settings**, choose **Plex Posters**, then click **Continue**
 **Plex Posters** keeps the artwork currently showing in Plex. The first time Agregarr overlays a title, it saves a copy of that poster and draws on the copy. That stops the badge stacking on top of an older badge. **Reset Library**, covered at the end of this page, puts the saved copy back.
 <!-- OPEN: M20 the default stays TMDB Posters; picking Plex always asks for the clean-posters confirmation (Q9, feature/base-poster-guard) -->
 
-Leave **Output JPEG Quality** and **Posterizarr Integration** as they are.
+Leave **Output JPEG Quality** and **Posterizarr Integration** as they are. The quality slider only applies while **Posterizarr Integration** is on. Without it, Agregarr uploads overlays as WebP at a fixed quality.
 
 === "Desktop"
 
@@ -102,7 +102,7 @@ If the old poster is still showing, refresh the page or restart the Plex app. So
 
 Do these in order.
 
-1. On the library card, click **Reset Library**, then **Reset All Posters** in the **Confirm Poster Reset** window. This restores every poster in the library from the copy Agregarr saved, which is the artwork Plex had before the overlay. A "Reset Complete" message appears when it finishes.
+1. On the library card, click **Reset Library**, then **Reset All Posters** in the **Confirm Poster Reset** window. This restores every poster in the library from the copy Agregarr saved, which is the artwork Plex had before the overlay. A "Reset Complete" message appears when it finishes. If a saved copy turns out to have an overlay drawn on it already, Reset skips that title and counts it as failed. The window shows "N items failed" while it runs, and the log line for that title says to reset its poster to the original artwork in Plex.
 2. Click **Configure**, untick **4K Resolution**, then click **Save Configuration**.
 
 Run the reset first. **Reset Library** only appears while at least one overlay is ticked. Unticking your only overlay won't remove badges already drawn on posters, because a sync has nothing to run when no overlays are ticked. If you leave the overlay ticked, the next sync adds the badges again.

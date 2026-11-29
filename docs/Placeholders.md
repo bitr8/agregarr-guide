@@ -52,10 +52,10 @@ Items with no known release date don't get a placeholder.
 
 Two settings decide which release dates qualify. Both sit under **Placeholder Creation**.
 
-- **Days Ahead**: placeholders are made for items releasing within this many days from today. New collections start at 90. The lowest value is 1.
+- **Days Ahead**: placeholders are made for items releasing within this many days from today. New collections start at 90. The form accepts 1 to 730.
 - **Released Items** has two choices:
     - **Include all released items**: any item already released qualifies, however long ago. This is the default.
-    - **Only include items released within** _N_ **days**: only items released in the last _N_ days qualify. New collections start at 14. Set 0 to make placeholders only for items that haven't released yet, or release today.
+    - **Only include items released within** _N_ **days**: only items released in the last _N_ days qualify. New collections start at 14. The form accepts 0 to 30. Set 0 to make placeholders only for items that haven't released yet, or release today.
 
 For movies, the release date is the earlier of the digital and physical dates. When TMDB only has a cinema date, Agregarr estimates the release as the cinema date plus 90 days. Coming Soon and Multiple Sources collections also offer **Skip items with an estimated release date**, which leaves those estimated movies out. See [Collections](collections/sources/coming-soon.md#skip-items-with-an-estimated-release-date). For TV, the date is the air date of the next season, or the show's first air date for a new show. For a new show that Sonarr has, Agregarr uses Sonarr's air time for episode 1, so the date is the day it airs in your time zone rather than TMDB's date, which is the day the network aired it.
 

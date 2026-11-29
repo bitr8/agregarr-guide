@@ -77,10 +77,10 @@ Once you've finished this page, Agregarr will be signed in to your Plex account,
     - **MDBList Settings**: your **MDBList API Key**.
     - **Tautulli Settings**: **Hostname or IP Address**, **Port**, **Use SSL**, **URL Base**, **API Key** and **External URL**.
     - **Tracearr Settings**: an alternative to Tautulli. See [Integrations](../services/tautulli-tracearr.md#connect-tracearr).
-    - **MyAnimeList Settings**: your **MyAnimeList API Key** for anime collections.
+    - **MyAnimeList Settings**: your **MyAnimeList Client ID** for anime collections.
     - **Maintainerr Settings (Poster Overlays Only)**: **Hostname or IP Address**, **Port**, **Use SSL**, **URL Base**, **API Key** and **External URL**. See [Maintainerr Countdown](../Maintainerr-Countdown.md).
 
-    Each section has its own **Save Changes** button. **Continue** doesn't save anything for you. During setup, if you've entered a key for Trakt, MDBList, Tautulli, MyAnimeList or Maintainerr, **Test Connection** has to pass before **Save Changes** unlocks. Changing anything after the test locks it again until you run the test once more.
+    Each section has its own **Save Changes** button. **Continue** doesn't save anything for you. During setup, if you've entered a key (or Client ID) for Trakt, MDBList, Tautulli, MyAnimeList or Maintainerr, **Test Connection** has to pass before **Save Changes** unlocks. Changing anything after the test locks it again until you run the test once more.
 
     **Check:** each service you filled in shows a success toast after you click **Save Changes**.
 
@@ -130,9 +130,11 @@ The path shown in the banner is Agregarr's config folder. If you've moved it wit
 
 ## Who can sign in
 
-The first Plex account to sign in on a fresh install becomes the admin. Once setup is complete, the server owner can sign in, along with any Plex user the server is shared with. The first time each person signs in, Agregarr creates a non-admin account for them. Agregarr doesn't have a separate allow list.
+The first Plex account to sign in on a fresh install becomes the admin. Once setup is complete, only the server owner can sign in by default. To let someone else in, open **Settings > General** and tick them under **Allowed Plex Users**. The list shows the other Plex users who have access to your server, and only ticked users can sign in. They still need access to your Plex server, and Agregarr re-checks that for them. The first time an allowed person signs in, Agregarr creates a non-admin account for them. The page's tip says they can manage collections and overlays.
 
-<!-- OPEN: M1: any Plex user with access to the server can sign in and is auto-created, and every API route only checks that someone is signed in (newPlexLogin defaults on with no UI) -->
+If nobody else has access to your server, the list reads "No other Plex users have access to your server." If it can't be fetched, it reads "Could not load the Plex user list."
+
+Anyone who already had an Agregarr account when you upgraded to this version was ticked for you once. Anyone you untick later stays unticked.
 
 **All Collections** and the **Settings** pages send other accounts back to **Home**. **Dashboard** behaves differently: it stays open and shows **Access Denied**.
 

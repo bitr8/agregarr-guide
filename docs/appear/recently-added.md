@@ -12,7 +12,7 @@ Plex's Recently Added hub includes every item in the library, including placehol
 ## Set it up
 
 1. Click **Add Collection**. Set **Collection Type** to **Filtered Plex Hub**.
-2. Set **Collection Sub-Type**. For a movie library, choose **Recently Added**. For a TV library, choose **Recently Added Episodes**.
+2. Set **Collection Sub-Type**. For a movie library, choose **Recently Added**. For a TV library, choose **Recently Added Episodes (Shows)**.
 3. Under **Library Selection**, choose the library.
 
     **Check:** **Collection Title Template** reads the sub-type's name and the line starting with **Preview:** shows the name the collection will use in Plex.
@@ -53,21 +53,21 @@ Each sub-type creates a Plex smart collection that leaves out anything carrying 
 
 - **Recently Added**: items sorted by date added. Use it for movies.
 - **Recently Released**: movies sorted by release date. For TV, it lists shows by their latest aired episode and leaves out future air dates.
-- **Recently Added Episodes**: shows sorted by their most recently added episode. Use it for TV.
+- **Recently Added Episodes (Shows)**: shows sorted by their most recently added episode. Use it for TV.
 - **Recently Added Episodes (Individual)**: individual episodes sorted by date added.
 - **Recently Released Episodes (Individual)**: individual episodes sorted by air date, newest first.
 
 The three episode sub-types are meant for TV libraries. **Collection Sub-Type** on a movie library still lists all five, but an episode sub-type on a movie library fails to sync.
 <!-- OPEN: Q17 -->
 
-Use **Recently Added Episodes** instead of **Recently Added** for TV. Plex records the date a show was first added. For a Coming Soon show, that's the date Agregarr created its placeholder. **Recently Added** sorts shows by that date, so a show whose placeholder arrived in January and whose episodes arrived in March stays behind anything added in between. Sorting a TV library by **Date Added** in Plex has the same problem.
+Use **Recently Added Episodes (Shows)** instead of **Recently Added** for TV. Plex records the date a show was first added. For a Coming Soon show, that's the date Agregarr created its placeholder. **Recently Added** sorts shows by that date, so a show whose placeholder arrived in January and whose episodes arrived in March stays behind anything added in between. Sorting a TV library by **Date Added** in Plex has the same problem.
 
-**Recently Added Episodes** sorts each show by its newest episode, so the show moves to the front when its episodes arrive.
+**Recently Added Episodes (Shows)** sorts each show by its newest episode, so the show moves to the front when its episodes arrive.
 
 To replace Plex's other hubs, use these matches:
 
 - **Recently Released Movies**: **Recently Released**.
-- **Recently Added TV**: **Recently Added Episodes**.
+- **Recently Added TV**: **Recently Added Episodes (Shows)**.
 - **Recently Released Episodes**: **Recently Released Episodes (Individual)**.
 
 ## What the Filtered Hubs Recommended warning means
@@ -112,9 +112,8 @@ It's only a prompt and doesn't change anything itself. It stays hidden until Dis
 - **Placeholders still show on Home.** Plex's own Recently Added row is still on. Hide it as described in step 7, then click **Sync Collections**.
 - **Both rows still show in Plex.** The sync hasn't run since you hid the old row. Click **Sync Collections**.
 - **The warning is still there after I created the hub.** A default hub still has a **Visibility** box ticked. It's either the hub you replaced or another of the four checked hubs, such as **Recently Released Movies**. Hide it, or create a filtered hub of the type the warning names.
-- **The sync fails for the new hub.** The sub-type doesn't match the library type or no sub-type is set. An episode sub-type needs a TV library and the hub needs a sub-type. Edit the collection and choose one.
-<!-- OPEN: NEW: Create Collection enables for a Filtered Plex Hub with no sub-type (CollectionConfigForm.tsx:3494), and the sync then fails with Invalid filtered_hub subtype (recentlyadded.ts:186) -->
-- **A TV show sits too low in the row.** **Recently Added** is selected for a TV library. Use **Recently Added Episodes**.
+- **The sync fails for the new hub.** The sub-type doesn't match the library type. An episode sub-type needs a TV library. Edit the collection and choose one.
+- **A TV show sits too low in the row.** **Recently Added** is selected for a TV library. Use **Recently Added Episodes (Shows)**.
 
 ## Related
 

@@ -11,7 +11,7 @@ This page puts several lists into one collection and shows them one at a time. E
 ## Set it up
 
 1. Click **Add Collection** and set **Collection Type** to **Multiple Sources**.
-2. Under **Sources**, click **Add Source**. Choose a **Source Type**, then a **Collection Sub-Type**. For your own list, choose **Custom List** (**Custom Collection** for TMDB), paste the address into **Custom URL** and click **Validate URL**.
+2. Under **Sources**, click **Add Source**. Choose a **Source Type**, then a **Collection Sub-Type**. For your own list, choose **Custom List** (**Custom Collection/List** for TMDB), paste the address into **Custom URL** and click **Validate URL**.
 3. Add a second source the same way.
 
     **Check:** **Library Selection** appears below **Combine Mode**. It stays hidden until there are at least two sources.
@@ -45,8 +45,8 @@ Only the active list exists as a collection. Agregarr doesn't fetch the others u
 ## Variations
 
 ??? note "Pick a random list each time"
-    Trakt, TMDB, IMDb and Letterboxd sources have a **Random Lists** sub-type. It picks a list from a pool on every sync. Letterboxd and TMDB random lists only work in movie libraries. Edit the pool under `random-lists/` in your config folder. See [Random list pools](sources/lists.md#random-list-pools). Inside **Multiple Sources**, the collection title for a random source falls back to a generic name.
-    <!-- OPEN: NEW: dynamic title for Random Lists sources and TMDB Coming Soon falls back to a generic name (Random, Tmdb Anticipated) instead of the list that is showing -->
+    Trakt, TMDB, IMDb and Letterboxd sources have a **Random Lists** sub-type. It picks a list from a pool on every sync. Letterboxd and TMDB random lists only work in movie libraries. Edit the pool under `random-lists/` in your config folder. See [Random list pools](sources/lists.md#random-list-pools). Inside **Multiple Sources**, the collection title for a random source is a generic name such as "Random Lists", not the name of the list that is showing.
+    <!-- OPEN: NEW: dynamic title for a Random Lists source is the dropdown name (Random Lists), not the name of the list that is showing -->
 
 ??? note "Name a single random-list collection after its list"
     Don't use **Multiple Sources**. Choose the **Random Lists** sub-type on the standalone type, then set **Collection Title Template** to **Dynamic Title from Random List**.

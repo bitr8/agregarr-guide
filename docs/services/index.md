@@ -11,7 +11,7 @@ The setup wizard handles the first connections. If you haven't run it yet, see [
 Required. Agregarr reads your movie and TV libraries from Plex, then builds collections, labels, sort titles and posters in it.
 
 - [Plex](plex.md): the **Settings > Plex** fields, the libraries Agregarr sees and everything Agregarr writes to your server.
-- [Reverse proxy, API key and debugging export](reverse-proxy-api.md): running Agregarr behind a reverse proxy, the API key, the `/api-docs` page and **Export Debugging Information**.
+- [Reverse proxy, API key and debugging export](reverse-proxy-api.md): running Agregarr behind a reverse proxy, the API key, who can sign in, the `/api-docs` page and **Export Debugging Information**.
 
 ## Where collections get their titles
 

@@ -32,24 +32,24 @@ Agregarr runs in a container, so `localhost` points to the Agregarr container, n
 1. Go to **Settings > Downloads**. The **Radarr Settings** section is second, after **Seerr Settings**.
 2. Click **Add Radarr Server**. The **Add New Radarr Server** window opens.
 
-=== "Desktop"
+    === "Desktop"
 
-    ![Add New Radarr Server window with the connection fields filled in](../images/radarr-add-server.png)
+        ![Add New Radarr Server window with the connection fields filled in](../images/radarr-add-server.png)
 
-=== "Phone"
+    === "Phone"
 
-    ![Add New Radarr Server window on a phone](../images/radarr-add-server-phone.png)
+        ![Add New Radarr Server window on a phone](../images/radarr-add-server-phone.png)
 
 3. Enter a **Server Name**, then the **Hostname or IP Address**, **Port** and **API Key**. Tick **Use SSL** if Radarr is served over HTTPS. Fill in **URL Base** only if Radarr uses one.
 4. Click **Test**.
 
-**Check:** the **Quality Profile** and **Root Folder** lists fill with the values from Radarr. They stay greyed out until the test passes. From the second test in the same window, a toast also reads "Radarr connection established successfully!". When a test fails, the toast reads "Failed to connect to Radarr." and the lists stay empty.
+    **Check:** the **Quality Profile** and **Root Folder** lists, greyed out until now, fill with what's in Radarr. A message reads "Radarr connection established successfully!". When a test fails, a message reads "Failed to connect to Radarr." and the lists stay empty.
 
 5. Choose a **Quality Profile** and a **Root Folder**.
 6. Tick **Default Server** if collections should use this server unless they choose another.
 7. Click **Add Server**.
 
-**Check:** a card appears under **Radarr Settings** with the server name, a **Default** badge if you ticked it, **SSL** if you ticked it, the **Address** and the **Edit** and **Delete** buttons.
+**Check:** a card appears under **Radarr Settings** with the server name, a **Default** badge if you ticked it, **SSL** if you did, the **Address** and the **Edit** and **Delete** buttons.
 
 === "Desktop"
 
@@ -59,7 +59,7 @@ Agregarr runs in a container, so `localhost` points to the Agregarr container, n
 
     ![Radarr server card on a phone](../images/radarr-server-card-phone.png)
 
-Use **Edit** to change a server later. The window is called **Edit Radarr Server**. It tests the saved connection when it opens and saves with **Save Changes**. If you change the **Hostname or IP Address**, **Port**, **Use SSL**, **API Key** or **URL Base**, click **Test** again before saving.
+Use **Edit** to change a server later. The window is called **Edit Radarr Server**. It tests the saved connection silently when it opens and saves with **Save Changes**. If you change the **Hostname or IP Address**, **Port**, **Use SSL**, **API Key** or **URL Base**, click **Test** again before saving.
 
 Click **Delete**, then confirm in the **Delete Radarr Server** window. Collections pointing at that server, including direct downloads, Coming Soon and Radarr Tag, lose the server choice and its related settings. Their monitor and search choices stay. **Plex Watchlist Sync** also loses its server, profile, root folder and tags. If you delete the default server, no server is the default until you tick one.
 
@@ -117,7 +117,6 @@ Default: none. Loads after a successful **Test** and lists the tags already in R
 ### Monitor by Default
 
 Default: ticked. Movies Agregarr adds are monitored in Radarr. Clear it to add them unmonitored. A collection can override this with its own **Monitor Movies** tick box. That box starts with this value when you create the collection.
-<!-- OPEN: M3 Sonarr modal never renders Monitor by Default; Radarr does -->
 
 ### Search on Add
 
@@ -167,8 +166,8 @@ Agregarr doesn't delete, unmonitor or rename movies, edit profiles or folders or
 
 ## If it didn't work
 
-- **Test fails with "Failed to connect to Radarr."** Check the address and port from inside the Agregarr container, then check **Use SSL**, the **URL Base** and the API key. A **Radarr Connection** health check reports every server it can't reach. See [Health Checks](../Health-Checks.md).
-- **Quality Profile and Root Folder stay greyed out.** The window loads them after a successful **Test**. Changing the address, port, **Use SSL**, **API Key** or **URL Base** clears the test result, so run **Test** again.
+- **Test fails with "Failed to connect to Radarr."** Check the address and port from inside the Agregarr container, then check **Use SSL**, the **URL Base** and the API key. A **Radarr Connection** health check reports every server it can't reach. See [Health Checks](../Health-Checks.md). An address that never answers makes **Test** give up after 10 seconds for each request it sends, so the failure message can take up to about 20 seconds.
+- **Quality Profile and Root Folder stay greyed out.** The window loads them only after a successful **Test**. Changing the address, port, **Use SSL**, **API Key** or **URL Base** clears the test result, so run **Test** again.
 - **Add Server stays disabled.** Run a successful test and fill in every required field.
 - **Movies aren't added.** Check the collection's **Download Method**. Confirm that a default server exists or that the collection names one. Check for the missing-default banner under **Radarr Settings**.
 - **A movie got no tag.** A movie monitored by Radarr without a file gets tagged when Agregarr tries to add it. No extra setting is needed. A movie that is unmonitored or already has its file only gets tagged through **Tag Existing Items**. The box must be ticked on the server, the movie must be in Plex and a single-source collection must have at least one Radarr or Sonarr tag selected.

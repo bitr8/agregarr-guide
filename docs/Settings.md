@@ -71,6 +71,12 @@ Agregarr leaves matching collections alone if it didn't create them. It won't re
 
 Labels match exactly or as a prefix followed by an underscore, and case doesn't matter. `Shortlist` matches `Shortlist` and `Shortlist_alex`. Agregarr refreshes the flag whenever it discovers collections, so adding or removing a label takes effect on the next sync.
 
+### Allowed Plex Users
+
+**Allowed Plex Users** lists every other Plex user with access to your server, each with a tick box. Only the server owner can sign in by default. Tick a user to let them sign in to Agregarr. They can then manage collections and overlays. Unticked users can't sign in. If no one else has access, it reads "No other Plex users have access to your server." If the list doesn't load, it reads "Could not load the Plex user list."
+
+Ticked users still need access to your Plex server. Agregarr re-checks that access for allowed users, and removing someone's share on Plex ends their session. On the first start after an upgrade, non-owner users who already existed were ticked once so they kept access. Anyone you untick later stays unticked.
+
 ### Enable Health Checks
 
 **Enable Health Checks** is on by default. Clear it to stop the checks and hide the **Health Checks** section on the About tab. See [Health Checks](Health-Checks.md).

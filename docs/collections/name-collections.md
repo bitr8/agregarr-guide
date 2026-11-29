@@ -140,7 +140,7 @@ These are the variables you can put in a title, written in braces. They only wor
 How to read an entry:
 
 - **Variable:** what to type, including the braces.
-- **Applies to:** the sources that supply a value. For other sources it stays as typed, except `{username}`, `{nickname}`, `{displayName}`, `{servername}`, `{domain}` and `{appTitle}`. Agregarr fills those from your saved owner details and settings everywhere. If owner details haven't been saved, `{username}`, `{nickname}` and `{displayName}` become the plain words username, nickname and displayname.
+- **Applies to:** the sources that supply a value. For other sources it stays as typed, except `{username}`, `{nickname}`, `{displayName}`, `{servername}`, `{domain}` and `{appTitle}`. Agregarr fills those from your saved owner details and settings everywhere. The [date variables](#date) work in every title too. If owner details haven't been saved, `{username}`, `{nickname}` and `{displayName}` become the plain words username, nickname and displayname.
 - A line on what it holds.
 - **Example:** a made-up value, not one from your library.
 
@@ -245,9 +245,17 @@ How to read an entry:
 
 ### Date
 
-Agregarr recognises `{currentDate}`, `{currentMonth}`, `{currentYear}`, `{currentDay}` and `{isWeekend}`, but no source fills them yet. They appear in Plex exactly as typed, so don't use them for now.
+Every title template can use these. Agregarr fills them from the server's local time on each sync.
 
-<!-- OPEN: NEW: {currentDate}, {currentMonth}, {currentYear}, {currentDay} and {isWeekend} are defined in TemplateEngine.ts but no source ever supplies them (enhanceContextWithTime has no callers), so they stay as typed -->
+- `{currentDate}`: today as day and month, such as `29-11`.
+- `{currentMonth}`: the month name, such as `November`.
+- `{currentYear}`: the four-digit year, such as `2026`.
+- `{currentDay}`: the day name, such as `Sunday`.
+- `{isWeekend}`: `Weekend` on a Saturday or Sunday, otherwise `Weekday`.
+
+Example: `Archive {currentYear}` → `Archive 2026`
+
+A title that uses one of these changes when the date does. Agregarr then renames the collection in Plex and, if **Auto-generate Collection posters** is ticked, builds its poster again. Other text in braces, such as `{year}`, is left as typed.
 
 ### Franchises, people and values
 
@@ -257,6 +265,13 @@ Agregarr recognises `{currentDate}`, `{currentMonth}`, `{currentYear}`, `{curren
 - Applies to: TMDB Lists with Auto Franchise Collections
 - The franchise name from TMDB, with a trailing "Collection" removed. The title must include it.
 - Example: `{franchiseName} Collection` → `Die Hard Collection`
+
+#### Tag label {#taglabel}
+
+- Variable: `{tagLabel}`
+- Applies to: Radarr Tag and Sonarr Tag
+- The label of the tag you chose, as it's named in Radarr or Sonarr. If Agregarr can't read the tag list, the placeholder stays as typed for that sync. The Radarr Tag and Sonarr Tag title presets use it.
+- Example: `{tagLabel} Movies` → `4K Movies`
 
 #### Actor {#actor}
 

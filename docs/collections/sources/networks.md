@@ -56,7 +56,6 @@ Choosing a platform sets **Max Items** to 10 if you haven't already changed it. 
 - **The Streaming Platform list is empty, or says "Failed to load platforms. Please try again."** Agregarr couldn't reach FlixPatrol. Check that a solver is configured and responding. The [Cloudflare Solver health check](../../Health-Checks.md#the-cloudflare-solver-check) shows which one.
 - **The collection is empty after a sync.** FlixPatrol refused the solver, or none of the chart titles are in your library and placeholders are off. The collections log says which. If the solver can reach FlixPatrol but still gets refused, Cloudflare may be challenging your server's IP address. Running the solver through a VPN is the usual fix.
 - **A title is wrong.** FlixPatrol doesn't provide a year, so TMDB matching starts with the title. Click **Preview Collection** before saving to check which titles the chart resolves to.
-<!-- OPEN: NEW: Settings > Sources says FlixPatrol "always requires a Cloudflare solver" (SettingsSources.tsx:167-168) but the code falls back to the built-in browser when none is configured (CloudflareSolver.ts:139-143). Page follows the UI text and Health Checks. -->
 
 ## Networks Originals
 

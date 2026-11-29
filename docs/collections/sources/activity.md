@@ -71,8 +71,7 @@ Default: 30 on a new collection. For Individual Users Requests, the limit applie
 ### If it didn't work
 
 - **A user has no collection.** Check that the person has requests for titles already in this library, and that their Seerr account is linked to Plex. People without a Plex link are skipped.
-- **Nothing appears at all.** Check the Seerr connection under **Settings > Downloads**, then run a sync. The warning under **Collection Type** reads "Overseerr required." and links to **Settings > Sources**, but Seerr is set up under **Settings > Downloads**.
-<!-- OPEN: Q11 warning says Overseerr, not Seerr -->
+- **Nothing appears at all.** Check the Seerr connection under **Settings > Downloads**, then run a sync. The warning under **Collection Type** reads "Seerr required." and its **Configure Settings** button opens **Settings > Downloads**.
 - **Someone sees collections that aren't theirs.** The server owner always sees everything. Everyone else is limited by label exclusions that Agregarr writes to their Plex sharing restrictions during a sync. Run **Sync Collections**, then check again.
 
 ## Tautulli Statistics and Tracearr Statistics

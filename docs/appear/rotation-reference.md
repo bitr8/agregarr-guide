@@ -53,7 +53,7 @@ Shows when the next swap is due. Once a swap has happened, it also shows **Last 
 - **Every sync**: "Changes every time Agregarr syncs. Your next sync is about TIME."
 - **Twice a day** and **Every day**: "Changes on the first sync after midnight." or "after midday", followed by the time of that sync.
 - **Every week** and **Once a month, on a random day**: "Changes on the first sync on or after DATE." followed by the time of that sync.
-- Monthly, after it has changed: "Already changed this month. Agregarr picks next month's day on the 1st."
+- Monthly, after it has changed: "Already changed this month. Agregarr picks next month's day on the first sync of the new month."
 - Turned off: "Turned off. Its collections are back on their own Home settings."
 - Not enough collections: "No change is planned until you add more collections than slots."
 

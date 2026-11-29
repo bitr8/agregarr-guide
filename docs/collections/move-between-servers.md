@@ -61,14 +61,13 @@ A message says "N collection(s) imported." and the collections appear in your li
 
 Multiple Sources collections have an arrow beside their name. Expand one to see its numbered sources. Each source shows its list title or URL, with its type underneath. A source with neither shows as "Source N".
 
-Untick any source you don't want. The row then reads "N of M sources". Unticking every source also unticks the collection.
-<!-- OPEN: NEW: Select All after unticking every source of a collection ticks it again with no sources -->
+Untick any source you don't want. The row then reads "N of M sources". Unticking every source also unticks the collection. **Select All** ticks every collection shown and every one of its sources again, including sources you unticked.
 
 ### Notices
 
 Amber notices below the library list warn about what the file needs. They're built from the whole file, including collections you've unticked.
 
-- Seerr requests: "Requires Overseerr to be configured." for a Seerr collection and "Uses Overseerr for requests. Configure after import." for any other collection that requests through it.
+- Seerr requests: "Requires Seerr to be configured." for a Seerr collection and "Uses Seerr for requests. Configure after import." for any other collection that requests through it.
 - "Requires Tautulli to be configured." for Tautulli statistics collections.
 - "Requires Radarr to be configured (tag-based)." and the Sonarr equivalent for Radarr Tag and Sonarr Tag collections.
 - "Uses FlixPatrol scraping." for Networks collections.
@@ -83,6 +82,7 @@ Amber notices below the library list warn about what the file needs. They're bui
 - Every collection in an import goes into the one library you chose. Import doesn't check whether the library type matches, so use a movie library for movie collections and a TV library for TV collections.
 - Imported collections get new IDs and their sort positions start at 0.
 - A collection with a time restriction starts active or inactive according to that restriction at the time of import.
+- A collection in the file with no visibility settings is imported with **Users Home**, **Server Owner Home** and **Library Recommended** all off. Any visibility setting the file does carry is kept as written.
 
 ### After you import
 

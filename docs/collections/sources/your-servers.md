@@ -132,7 +132,6 @@ One collection for each director.
 ### Auto Actor Collections
 
 One collection for each actor. Cast lists can be long, so this may create a lot of collections. Raise **Minimum Items** to keep the list to people with more titles in the library.
-<!-- OPEN: NEW: the Auto Actor Collections description says "the top 5 actors in this library" (CollectionTypeSection.tsx:407-410) but the code creates one collection for every actor with at least Minimum Items items (plexlibrary.ts:1495). Page describes the behaviour. -->
 
 ### Minimum Items
 
@@ -241,7 +240,7 @@ Creates a row of recently added or recently released titles without placeholders
 ### Use it
 
 1. Click **Add Collection** and set **Collection Type** to **Filtered Plex Hub**.
-2. Set **Collection Sub-Type**.
+2. Set **Collection Sub-Type**. The form won't save until you choose one.
 3. Choose your library under **Library Selection**.
 4. Tick the **Visibility** boxes you want, such as **Users Home**, **Server Owner Home** and **Library Recommended**.
 5. Click **Create Collection**.
@@ -266,8 +265,7 @@ Movies sorted by release date, newest first. TV shows are sorted by their most r
 
 ### Recently Added Episodes
 
-Shows sorted by their most recently added episode. TV libraries only.
-<!-- OPEN: NEW: in the Collection Sub-Type list the value recently_released_episodes is labelled "Recently Added Episodes" and recently_added_episodes is "Recently Added Episodes (Individual)" (CollectionTypeSection.tsx:577-598). Page uses the UI labels; the mapping is confusing but intended. -->
+Shows sorted by their most recently added episode. TV libraries only. The **Collection Sub-Type** menu lists it as **Recently Added Episodes (Shows)**.
 
 ### Recently Added Episodes (Individual)
 
@@ -290,19 +288,19 @@ The episodes themselves, sorted by air date with the newest first. Episodes with
 
 - **Placeholders still show on Home.** Plex's own Recently Added hub is still on. Turn it off using the steps below.
 - **The collections page shows "Filtered Hubs Recommended".** A library has a collection with **Create placeholders for missing items** enabled while a Plex default hub is still switched on. The warning names the hub and tells you which filtered hub to create or which default hub to switch off.
-- **A TV hub sorts a show too low.** The reason is covered below. Use **Recently Added Episodes**.
+- **A TV hub sorts a show too low.** The reason is covered below. Use **Recently Added Episodes (Shows)**.
 
 ### Replacing Plex's Recently Added hub
 
 A filtered hub appears alongside Plex's own **Recently Added Movies** or **Recently Added TV** hub. Switch Plex's hub off, or you'll get both: one with placeholders and one without.
 
-1. Add a **Filtered Plex Hub** collection for the library. Choose **Recently Added** for a movie library and **Recently Added Episodes** for a TV library.
+1. Add a **Filtered Plex Hub** collection for the library. Choose **Recently Added** for a movie library and **Recently Added Episodes (Shows)** for a TV library.
 2. Tick the **Visibility** boxes you want on the new hub, such as **Users Home**, **Server Owner Home** and **Library Recommended**.
 3. Find Plex's own Recently Added hub for that library on the **Home** or **Recommended** page. It has a **Plex Default** badge. Edit it, then untick all three **Visibility** boxes.
 
-For TV libraries, use **Recently Added Episodes** rather than **Recently Added**. Plex keeps the date when a show was first added. For a Coming Soon show, that's the date Agregarr created its placeholder.
+For TV libraries, use **Recently Added Episodes (Shows)** rather than **Recently Added**. Plex keeps the date when a show was first added. For a Coming Soon show, that's the date Agregarr created its placeholder.
 
-**Recently Added** sorts shows using that date. If a placeholder was created in January and the first episodes arrive in March, the show keeps its January date. It then sits behind anything added between those dates. **Recently Added Episodes** sorts each show by its newest episode, so the show moves to the front when the episodes arrive.
+**Recently Added** sorts shows using that date. If a placeholder was created in January and the first episodes arrive in March, the show keeps its January date. It then sits behind anything added between those dates. **Recently Added Episodes (Shows)** sorts each show by its newest episode, so the show moves to the front when the episodes arrive.
 
 Sorting the TV library by **Date Added** in Plex has the same problem because it uses the same show-level date.
 
@@ -353,7 +351,7 @@ Lists the tags defined on that Sonarr server. Changing the instance clears the s
 - Each collections sync reads every film or show on the server and keeps those carrying the selected tag, whether they've been downloaded or not.
 - Radarr titles are matched with Plex using TMDB ID. Sonarr titles use TVDB ID, with a TMDB lookup when needed. Agregarr skips a title when Radarr or Sonarr has no ID for it.
 - Tagged titles missing from Plex count as missing items. **Placeholder Creation** and **Auto-Request Settings** work for them like any other source. See [Placeholders](../../Placeholders.md).
-- The title presets use `{tagLabel} Movies` and similar text, but Agregarr doesn't fill `{tagLabel}` yet. Choose **Custom** and enter the title you want.
+- The title presets use `{tagLabel} Movies` and similar text. Agregarr fills `{tagLabel}` with the tag's name from your Radarr or Sonarr server. If it can't read the name, the placeholder stays unfilled in the title and the sync carries on.
 
 **If it didn't work:**
 

@@ -83,9 +83,7 @@ Default: ticked and locked for Coming Soon. If the library has no placeholder ro
 
 ### Days Ahead
 
-Default: 90. Whole days, 1 or more. Sets how far into the future a release can be and still count. If you leave the box empty, Agregarr saves 90. Every sub-type uses it for fetching titles and creating placeholders.
-
-<!-- OPEN: NEW: Days Ahead has no upper limit in the form; the 1 to 730 validation is attached to the old comingSoonDays field the form no longer writes -->
+Default: 90. Whole days, from 1 to 730. Sets how far into the future a release can be and still count. If you leave the box empty, Agregarr saves 90. Every sub-type uses it for fetching titles and creating placeholders. The form refuses a number over 730 with "Days ahead cannot exceed 730".
 
 ### Skip items with an estimated release date
 
@@ -101,7 +99,7 @@ Default for new collections. For Coming Soon, this doesn't widen the list. Comin
 
 #### Only include items released within
 
-Default: 14 days when selected with the number left empty. Items released longer ago than that number of days are left out.
+Default: 14 days when selected with the number left empty. Whole days, from 0 to 30. Items released longer ago than that number of days are left out. The form refuses a number over 30 with "Days after release cannot exceed 30" and a negative number with "Days after release cannot be negative".
 
 ## How it refreshes and limits
 

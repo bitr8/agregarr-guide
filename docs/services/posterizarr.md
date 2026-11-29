@@ -23,9 +23,7 @@ The toggle does more than allow callbacks. It also changes how Agregarr saves po
 | A full **Plex Collections Sync** | Runs as normal | Skips its run while callbacks are running or waiting |
 | Season IMDb ratings outside a full overlay pass | Not looked up | Looked up for season templates that use an IMDb rating (quick sync and callbacks) |
 
-<!-- OPEN: M5 Output JPEG Quality only applies with Posterizarr Integration on; the window doesn't say so -->
-
-Agregarr marks each JPEG it draws with a short note in the file ("overlay applied by Agregarr"). Posterizarr uses that marker to identify the poster as Agregarr's. WebP overlays don't carry a marker.
+Agregarr marks each overlay it draws, JPEG or WebP, with a short note in the file ("overlay applied by Agregarr"). In a JPEG the note sits early enough for Posterizarr's metadata scan to find it, so Posterizarr can tell the poster is Agregarr's.
 
 Changing the toggle also changes the fingerprint Agregarr stores for every overlaid item. The next full overlay pass redraws every item after you turn it on or off. Changing **Output JPEG Quality** while the integration is on does the same. For a large library, make either change at a quiet time.
 
@@ -54,13 +52,13 @@ Treat it like a password. It signs in as the first admin account.
 
     **Check:** the window shows **Settings saved successfully** and closes.
 
-=== "Desktop"
+    === "Desktop"
 
-    ![Overlay Output Settings with Posterizarr Integration ticked and Output JPEG Quality at 95%](../images/posterizarr-output-settings.png)
+        ![Overlay Output Settings with Posterizarr Integration ticked and Output JPEG Quality at 95%](../images/posterizarr-output-settings.png)
 
-=== "Phone"
+    === "Phone"
 
-    ![Overlay Output Settings on a phone](../images/posterizarr-output-settings-phone.png)
+        ![Overlay Output Settings on a phone](../images/posterizarr-output-settings-phone.png)
 
 6. On a library card, click **Configure**. The **Configure Overlays** window opens. Scroll to **Sync scope**.
 7. In the **Quick sync** column, tick the artwork that Posterizarr callbacks should redraw. Movie libraries have one row, **Movie posters**. TV libraries have **Show posters**, **Season posters** and **Episode cards**.
@@ -79,7 +77,7 @@ Default: off. Allows Posterizarr callbacks and switches overlay output from WebP
 
 ### Output JPEG Quality
 
-Default: 95. A slider from 1 to 100. Higher values keep more fine text and colour detail but make larger files. It applies to movie and show posters, season posters and episode artwork. Agregarr only uses it while **Posterizarr Integration** is on.
+Default: 95. A slider from 1 to 100. Higher values keep more fine text and colour detail but make larger files. It applies to movie and show posters, season posters and episode artwork. The window says so: "Only used while Posterizarr Integration is on; otherwise overlays are uploaded as WebP at a fixed quality and this slider has no effect."
 
 ### Quick sync (Sync scope)
 
@@ -112,7 +110,9 @@ For an episode, send the show's rating key with the season and episode numbers. 
 
 **400.** The body is wrong, such as a `ratingKey` that isn't a plain positive number or a `seasonNumber` on a movie. The error text names the field.
 
-**403.** **Posterizarr Integration** is off (the error says "Posterizarr integration is disabled in Agregarr settings") or the call didn't sign in (the error says "Authentication required").
+**401.** The `X-API-Key` header is missing. The answer is a validation error, not "Authentication required".
+
+**403.** **Posterizarr Integration** is off (the error says "Posterizarr integration is disabled in Agregarr settings") or the key in the header is wrong (the error says "Authentication required").
 
 **409.** A full collection sync or full overlay pass is running or waiting. The answer carries `Retry-After: 30`. Send the call again afterwards.
 
@@ -136,12 +136,12 @@ Inside Plex and Agregarr, a callback runs Collections Quick Sync and Overlay Qui
 - Movies and shows only. A callback naming a season or episode key as `ratingKey` is accepted with a 202, then fails and appears as `failed` in the status.
 - A callback only redraws overlays when the library has an enabled overlay and a non-empty **Quick sync** scope. Otherwise, only the collection part runs.
 - Posterizarr callbacks and a full **Plex Collections Sync** don't overlap. If the sync starts first, callbacks get a 409. If callbacks are already running or waiting, the sync run is skipped. Start it again by hand or wait for the next scheduled run.
-- A queued callback waits for any running Plex Collections Sync, Collections Quick Sync or overlay run on that library. After 15 minutes, it fails and the status shows `failed` with "Timed out waiting for another collection/overlay job".
+- A queued callback waits for any running Plex Collections Sync, Collections Quick Sync or overlay run on that library before it starts. If it's still waiting after 15 minutes, it fails and the status shows `failed` with "Timed out waiting for another collection/overlay job".
 - The queue holds 100 items. Agregarr forgets the queue on restart.
 
 ## If it didn't work
 
-**The call returns 403.** Check the message. "Posterizarr integration is disabled in Agregarr settings" means the toggle is off or didn't save. "Authentication required" means the `X-API-Key` header is missing or wrong.
+**The call returns 401 or 403.** A 401 means the `X-API-Key` header is missing. For a 403, check the message. "Posterizarr integration is disabled in Agregarr settings" means the toggle is off or didn't save. "Authentication required" means the key in the header is wrong.
 
 **The call returns 202 but the poster didn't change.** Check the status call. A `failed` result gives the reason. If it says `completed`, check that the library has an enabled overlay and the artwork is ticked in **Quick sync**.
 

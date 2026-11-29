@@ -42,14 +42,11 @@ Open one of the collections with **Edit**. The option you changed has the value 
 
 ## Columns with a different name
 
-The main columns are **Users Home**, **Server Owner Home**, **Library Recommended** and **Max Items**. Those match the collection form. These ones use different names:
+The main columns are **Users Home**, **Server Owner Home**, **Library Recommended**, **Max Items**, **Download Method**, **Request Missing Movies**, **Request Missing TV Shows** and **Create Smart Collection**. Those match the collection form. **Create Smart Collection** doesn't change **Filter to Unwatched Items Only**. These ones use different names:
 
 - **Sort Order** is **Item Order** on the form.
-- **Download Mode** is **Download Method**.
-- **Search Missing Movies** and **Search Missing TV** are **Grab Missing Movies** and **Grab Missing TV Shows**.
 - **Randomize Home Order** is **Shuffle position on Home/Recommended screens**.
 - **Max Position to Process** is **Skip item if position in list is greater than**.
-- **Unwatched Only** is the **Create Smart Collection** tick box under **Smart Collection**. It doesn't change **Filter to Unwatched Items Only**.
 
 See [Collection pages](pages.md#bulk-edit-collections) for the full list and the values each column accepts.
 <!-- OPEN: M11 -->
@@ -62,14 +59,15 @@ See [Collection pages](pages.md#bulk-edit-collections) for the full list and the
 ??? note "Collections in a rotation"
     Visibility and **Randomize Home Order** changes are saved as the collection's own settings. While the collection is in a rotation, the rotation's own Home settings apply instead; its own values come back when it leaves the rotation. See [Rotation](../appear/rotation.md).
 
+??? note "Clear a number"
+    Type a number in a box in the **Edit Selected** row, then empty the box and click **Save Changes**. Each ticked collection loses that setting. This works for **Max Items**, **Max Seasons to Request**, **Seasons Per Show Limit**, **Max Position to Process**, **Minimum Year**, **Minimum IMDb Rating**, **Minimum RT Rating** and **Minimum RT Audience Rating**. **Season Grab Order** clears the same way when you pick a value and then pick **-** again. Plex hubs and pre-existing collections never receive a clear.
+
 ??? note "Sort the table"
     Click a column heading to sort by it. Click it again to reverse the order.
 
 ## What it doesn't do
 
 - It doesn't change names, sources, libraries, **Sort Title**, posters or time restrictions. Open the collection to change those.
-- It doesn't clear a number when you empty the box after typing in it. The old value stays.
-<!-- OPEN: NEW: emptying a number box after typing in it sends a clear the server ignores, so the old value stays -->
 - It doesn't delete or hide anything.
 - It doesn't send changes to Plex. The sync does that.
 

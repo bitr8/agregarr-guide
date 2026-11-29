@@ -23,7 +23,7 @@ Agregarr only reads from these services. It doesn't change anything in them.
 
 1. In Tautulli, open **Settings**, then **Web Interface**, and find the **API Key** section. Copy the key.
 2. In Tracearr, create an API key in its settings and copy it.
-3. Note the address and port you use to open each service in a browser. Tautulli usually uses port `8181` and Tracearr usually uses port `3000`.
+3. Note the address and port you use to open each service in a browser. Tautulli's port is usually `8181` and Tracearr's is usually `3000`.
 
 ## Connect Tautulli
 
@@ -140,7 +140,7 @@ Nothing. Agregarr only reads from them. It creates no users, tags or requests in
 - **Tracearr results are cached for 5 minutes.** Changes in Tracearr can take a few minutes to appear in the next sync.
 - **A Tracearr list is cut at 5,000 titles.** Agregarr reads up to five pages of 1,000 titles for each list. That's far more than any collection holds.
 - **Both services rank by different people, not plays, for Most Popular.** [Activity sources](../collections/sources/activity.md#tautulli-statistics-and-tracearr-statistics) covers the ranking and **Minimum Play Count**.
-- **Collection stats on the dashboard only cover collections Agregarr knows about.** That includes collections it created and pre-existing collections it manages.
+- **Collection stats on the dashboard only cover collections Agregarr knows about.** That means collections it created and pre-existing collections it manages.
 
 ## If it didn't work
 
@@ -154,7 +154,7 @@ For Tautulli:
 - **"Host not found - Check hostname".** The name doesn't resolve inside the Agregarr container. Use an IP address or a name on a shared Docker network.
 - **"Tautulli API not found - Check URL base and port".** Tautulli answered at that address, but not at that path. Check **URL Base**.
 - **Tracearr's test fails with a message starting `[Tracearr] /servers failed`.** The rest of the message contains the network error. `ECONNREFUSED` means nothing is listening at the address, or you're using `localhost` in Docker. `ENOTFOUND` means the name doesn't resolve. A 404 means **URL Base** or **Port** is wrong, or that Tracearr release has no public API.
-- **The dashboard shows Tautulli Setup Required.** The **Configure Tautulli** button on the card opens **Settings > Sources**. The card also appears when Tautulli is configured but Agregarr can't reach it.
+- **The dashboard shows Tautulli Setup Required.** The **Configure Tautulli** button on the card opens **Settings > Sources**. The card also appears when Tautulli is configured but doesn't answer Agregarr's status call. Failed play-count calls on their own don't trigger it.
 - **The dashboard shows Tracearr Connection Failed.** The card reads "Agregarr could not read statistics from Tracearr". Click **Check Tracearr Settings**, then run **Test Connection**. Untick **Use Tracearr for statistics** to switch back to Tautulli.
 - **"Tautulli required." shows under Collection Type.** No Tautulli API key is saved and Tracearr isn't switched on with a hostname and key. The warning's **Configure Settings** button opens **Settings > Sources**.
 - **A statistics collection fails with "not configured".** The message identifies the missing Tautulli or Tracearr API key or hostname. Fill in both and save.

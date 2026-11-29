@@ -32,7 +32,7 @@ Use **Run Now** under **Settings > Jobs** to start any of these jobs. The **Dash
 
 Before Agregarr redraws a poster or applies an overlay, it takes a fingerprint (a SHA-256 hash) of the inputs. Those inputs include the template, the values it reads, the collection name and the items shown.
 
-Agregarr compares that fingerprint with the one saved last time. If they match, it skips the item and writes nothing to Plex. Change the template or an item's data and the fingerprint changes, so only that item gets redrawn. This is why a second sync is much quicker than the first.
+Agregarr compares that fingerprint with the one saved last time. If they match, it skips the item and writes nothing to Plex. Change the template, or change an item's data in a way that changes what its poster shows, and the fingerprint changes, so only that item gets redrawn. A value that only decides whether a badge shows, such as a day count in a condition, counts through the condition's result, so the poster isn't redrawn until the badge appears or disappears. This is why a second sync is much quicker than the first.
 
 Swapping an image file used by a template, such as a mapped icon, doesn't change the fingerprint. That item won't be redrawn until something else changes.
 

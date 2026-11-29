@@ -53,22 +53,19 @@ In Plex, a row with your chosen title appears on the Home screens ticked under *
 
     `https://anilist.co/user/username/animelist/listname`
 
-    The last part is the list's name on AniList, such as Watching. If the custom list name contains a space, it matches nothing, so use a name without spaces. **Validate** reads the page's name into **Collection Title Template**. The form's example without `/user/` doesn't work. A member list only reads the first 50 entries that suit your library.
+    The last part is the list's name on AniList, such as Watching. If the custom list name contains a space, it matches nothing, so use a name without spaces. **Validate** reads the page's name into **Collection Title Template**. Addresses without `/user/`, such as `https://anilist.co/animelist/listname`, are refused. A member list is read in full, unless the member has more than 10,000 entries across all their AniList lists.
 
     With a movie library, **Library Selection** can say "Detected TV Shows only" after **Validate**. Ignore it. The sync still takes the list's movies.
-    <!-- OPEN: NEW: AniList addresses without /user/ pass the form's check and the form's own example, but the sync returns no items -->
-    <!-- OPEN: NEW: AniList member lists are cut to 50 entries (slice at perPage) while charts and search pages paginate -->
 
 ??? note "An AniList search page"
     Choose **Custom List**, then paste an address from AniList's search page, such as `https://anilist.co/search/anime/this-season`. Click **Validate** so **Collection Title Template** gets a name. Filters set on that page carry across. The shortcuts `trending`, `this-season`, `next-season`, `popular` and `top-100` work after `/search/anime/`.
 
 ??? note "MyAnimeList"
     1. Create an API application on MyAnimeList's API page and copy its **Client ID**.
-    2. In **Settings > Sources**, open **MyAnimeList Settings** and paste it into **MyAnimeList API Key**. The field says API Key but wants the Client ID. Click **Test Connection**, then **Save Changes**.
+    2. In **Settings > Sources**, open **MyAnimeList Settings** and paste it into **MyAnimeList Client ID**. Click **Test Connection**, then **Save Changes**.
     3. Click **Add Collection** and set **Collection Type** to **MyAnimeList**.
     4. Choose a **Collection Sub-Type**, for example **Top Anime Movies** with a movie library, then choose your library.
     5. Click **Create Collection** and sync.
-    <!-- OPEN: M7 -->
 
     **Check:** the sub-type menu lists eight charts and no orange **MyAnimeList required.** warning shows under **Collection Type**.
 
@@ -80,7 +77,7 @@ In Plex, a row with your chosen title appears on the Home screens ticked under *
 ## If it didn't work
 
 - **The collection is empty.** The chart's type doesn't match your library, or none of its entries are in your library. See [Anime](sources/anime.md).
-- **"Invalid AniList URL format".** The address isn't a member list, a search page or an anime page.
+- **"Invalid AniList URL format".** The address isn't a member list or a search page. Anime page addresses aren't accepted.
 - **"Could not fetch AniList list title".** AniList didn't answer the request. Click **Validate** again.
 - **"MyAnimeList required." under Collection Type.** No Client ID is saved. See [MyAnimeList](sources/anime.md#myanimelist).
 - **An error mentions rate limits.** MyAnimeList asked Agregarr to slow down. Sync again later.

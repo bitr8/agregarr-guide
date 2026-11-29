@@ -63,7 +63,7 @@ Required. Sets the kind of source. Some labels differ slightly from the standalo
 
 #### Collection Sub-Type
 
-Required for source types with sub-types. For your own lists, choose **Custom List** (**Custom Collection** for TMDB), then paste the address into **Custom URL**. To build a source with TMDB filters, choose **TMDB Lists** and **Custom Advanced Filters** (see [TMDB Custom Advanced Filters](tmdb-filters.md)).
+Required for source types with sub-types. For your own lists, choose **Custom List** (**Custom Collection/List** for TMDB), then paste the address into **Custom URL**. To build a source with TMDB filters, choose **TMDB Lists** and **Custom Advanced Filters** (see [TMDB Custom Advanced Filters](tmdb-filters.md)).
 
 #### Custom URL
 
@@ -106,9 +106,8 @@ Shown for **TMDB Lists** with **Custom Advanced Filters**. This is the same filt
 - **Seerr Requests** creates one list of matching requests. It doesn't create a separate collection for each user or apply the per-user visibility restrictions used by standalone **Individual Users Requests**.
 <!-- OPEN: NEW: Seerr Requests with Individual Users in Multiple Sources merges every requester into one list and applies no per-user restrictions -->
 - **Coming Soon** doesn't have **Monitored Source Settings** or **Include mid-season episodes (TV)**. It uses the collection's **Days Ahead**, which only appears after you tick **Create placeholders for missing items** under **Placeholder Creation**. If you leave it unticked, Coming Soon sources look 90 days ahead. **Skip items with an estimated release date** also appears under **Placeholder Creation** once placeholders are ticked. In Multiple Sources, it only affects Coming Soon sources. See [Coming Soon](coming-soon.md).
-- **TMDB Lists** doesn't have **Auto Franchise Collections**, and its custom option is named **Custom Collection**.
-- **MyAnimeList** doesn't include **Most Popular Anime** or **Most Favorited Anime**.
-<!-- OPEN: M9 -->
+- **TMDB Lists** doesn't have **Auto Franchise Collections**.
+- **MyAnimeList** offers the same eight charts as the standalone type, including **Most Popular Anime** and **Most Favorited Anime**.
 - **Number of Days** isn't marked required because leaving it empty uses 30.
 - Every source uses the collection's **Max Items**, which defaults to 30 on a new collection.
 
@@ -180,12 +179,12 @@ A text box appears below the menu. Anything entered here goes before the list ti
 The source decides the title:
 
 - **Custom List** sources use the list title from the source website. This works with Trakt, TMDB (collection or list addresses), IMDb, Letterboxd, AniList, TVDB and MDBList lists. Trakt and MDBList lists need those services configured. If the page loads without a title, Agregarr uses a generic name such as "IMDb List" or "Letterboxd List".
-- Built-in lists use fixed names, such as "Trending Now" for Trakt trending or "Top Rated" for TMDB top rated. If a sub-type doesn't have a fixed name, Agregarr uses its sub-type name with capital letters.
+- Built-in lists use fixed names, such as "Trending Now" for Trakt trending or "Top Rated" for TMDB top rated. A cycled source uses its sub-type's name from the dropdown. A random list is titled "Random Lists" ("Random Letterboxd Collection" for Letterboxd), a MyAnimeList chart uses its dropdown name such as "Most Popular Anime", and every Coming Soon source is titled "Coming Soon". If a sub-type has no fixed name, Agregarr uses its sub-type name with capital letters.
 - Statistics sources use the sub-type and window, for example "Most Popular (by Play Count) - 30 Days".
 
 If Agregarr can't work out a title, which can happen when the list site is unreachable or Trakt credentials are missing, the collection keeps its existing name for that sync.
 
-<!-- OPEN: NEW: dynamic title for Random Lists sources and TMDB Coming Soon falls back to a generic name (Random, Tmdb Anticipated) instead of the list that is showing -->
+<!-- OPEN: NEW: dynamic title for a Random Lists source is the dropdown name (Random Lists), not the name of the list that is showing -->
 
 ### When Cycle Lists moves to the next list
 

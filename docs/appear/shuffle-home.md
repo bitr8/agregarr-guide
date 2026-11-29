@@ -42,12 +42,11 @@ Swap selected rows on Plex Home and Recommended on a schedule, so the same colle
 - On the **Randomize Home Order** job's own schedule, every day at 6 AM by default.
 - A Collections Quick Sync doesn't shuffle.
 
-With the default schedules, it shuffles three times a day. To change the job, click **Edit** on its row under **Settings > Jobs**. **Modify Job** offers **Use Preset Intervals** (every 5, 10, 15, 20 or 30 minutes, then every 60, 120, 180, 240, 300 or 360 minutes) or **Use Custom CRON Expression**. For longer gaps, use a custom expression such as `0 0 */8 * * *` for every 8 hours. Custom expressions have six parts, with seconds first. To keep one shuffle a day at 8 AM, use `0 0 8 * * *`.
+With the default schedules, it shuffles three times a day. To change the job, click **Edit** on its row under **Settings > Jobs**. **Modify Job** offers **Use Preset Intervals** (every 5, 10, 15, 20 or 30 minutes, then every 60, 120, 180, 240, 300 or 360 minutes, where 300 reads **Every 5 hours (from midnight)**) or **Use Custom CRON Expression**. For longer gaps, use a custom expression such as `0 0 */8 * * *` for every 8 hours. Custom expressions have six parts, with seconds first. To keep one shuffle a day at 8 AM, use `0 0 8 * * *`.
 
 Changing this job doesn't change the full sync schedule. Full syncs still shuffle the rows.
 
 If a collections sync is already running, the job skips its turn without moving anything, but **Last Run** still reads **Success**. Run it again after the sync finishes.
-<!-- OPEN: NEW: presets above 59 minutes are written into the cron minute field as */N (SettingsJobsCache/index.tsx:391), so 120 to 360 may not run at the interval shown -->
 <!-- OPEN: NEW: the Randomize Home Order job records Success, not Skipped, when it skips because a collections sync is running (randomizeHomeOrder.ts:131-139 returns undefined; schedule.ts:192 only records skipped for the string 'skipped') -->
 
 ## Which rows it shuffles

@@ -6,7 +6,7 @@ Maintainerr decides which titles leave your library and when. Agregarr reads tha
 
 Agregarr uses Maintainerr for one thing: the leaving-soon countdown on poster overlays. Each time an overlay job runs, Agregarr asks Maintainerr for its collections. For every item in those collections, it works out how many days remain before Maintainerr acts and passes that number to your overlay templates as **Days Until Maintainerr Action**.
 
-That is the whole connection. The section is labelled **Maintainerr Settings (Poster Overlays Only)** for that reason. Agregarr doesn't use Maintainerr to build collections, request media or delete anything.
+That's the whole connection. The section is labelled **Maintainerr Settings (Poster Overlays Only)** for that reason. Agregarr doesn't use Maintainerr to build collections, request media or delete anything.
 
 The countdown rules, including which date wins and how season and show posters behave, are covered in [Maintainerr Countdown](../Maintainerr-Countdown.md). This page covers the connection.
 

@@ -63,7 +63,7 @@ Do this for the **Recommendations** and **Watchlist** sub-types or to read priva
 2. Click **Connect with Trakt**.
 
     A Trakt tab opens and an **Enter Trakt Code** window appears in Agregarr. You can also get a red **Unable to start Trakt OAuth flow** toast even though the Trakt tab opened. If the tab opened, ignore the toast and carry on. If it didn't, allow pop-ups for Agregarr and try again.
-<!-- OPEN: NEW: window.open is called with 'noopener,noreferrer' (SettingsSources.tsx:947-951); the HTML spec returns null whenever noopener is set, so the !opened toast at :952-957 fires on every successful open. Class: code bug. LIVE? confirm in Chrome and Firefox -->
+    <!-- OPEN: NEW: window.open is called with 'noopener,noreferrer' (SettingsSources.tsx:947-951); the HTML spec returns null whenever noopener is set, so the !opened toast at :952-957 fires on every successful open. Class: code bug. LIVE? confirm in Chrome and Firefox -->
 
 3. Approve access in the Trakt tab. Trakt shows a short code. Copy it.
 4. Paste the code into **Enter Trakt Code**, then click **Exchange Code**. You can paste the full address Trakt gives you instead. Agregarr pulls the code from it.
@@ -90,7 +90,7 @@ Greyed out while **Trakt Client ID** is empty. With only a Client ID, it asks Tr
 
 #### Trakt Client Secret
 
-Default: empty. The secret from the same Trakt application. The box hides the value. You only need it for the OAuth connection. There is no separate save step: **Exchange Code** saves it with the tokens.
+Default: empty. The secret from the same Trakt application. The box hides the value. You only need it for the OAuth connection. There's no separate save step: **Exchange Code** saves it with the tokens.
 
 #### Connect with Trakt
 
@@ -110,13 +110,13 @@ Removes the saved tokens. The Client ID and Client Secret stay saved, so you can
 
 ### What Agregarr writes in Trakt
 
-Nothing. Agregarr reads charts, lists, recommendations and your watchlist if you connect your account. It doesn't add to lists, rate titles or mark anything watched. The only other call it sends to Trakt renews your access token.
+Nothing. Agregarr reads charts and lists, and your recommendations and watchlist once you connect your account. It never adds to lists, rates titles or marks anything watched. The only other call it sends to Trakt renews your access token.
 
 ### Limits
 
 - **Tokens renew themselves.** Agregarr refreshes the access token one minute before it expires and saves the replacement. Click **Reconnect** if token renewal stops working.
 - **Recommendations returns 100 titles** and follows your library's type, either movies or shows.
-- **Only the server owner can connect.** Another admin who clicks **Exchange Code** gets the generic **Unable to start Trakt OAuth flow** toast.
+- **Only the server owner can connect.** Anyone else signed in to Agregarr who clicks **Exchange Code** gets a toast reading "Only the server owner can manage Trakt OAuth."
 <!-- OPEN: NEW: Trakt token refresh sends redirect_uri built from Application URL (or the request host during Test Connection) while the code exchange always sends urn:ietf:wg:oauth:2.0:oob (traktAuth.ts:9-22, trakt-oauth.ts:34, trakt.ts:206-216) -->
 
 ### If it didn't work
@@ -126,7 +126,7 @@ Nothing. Agregarr reads charts, lists, recommendations and your watchlist if you
 - **The test says "Invalid client credentials or access token - Authentication failed".** The Client ID is wrong or Trakt has revoked the saved token. Check the ID or click **Reconnect**.
 - **The test says "Rate limit exceeded - Try again later".** Trakt has asked Agregarr to slow down. Wait a few minutes before testing again.
 - **The Client Secret box is greyed out.** Save a Client ID first.
-- **Exchange Code fails.** The code is wrong or expired, or you're signed in to Agregarr with an account other than the server owner. Click **Connect with Trakt** again to get a fresh code.
+- **Exchange Code fails.** If the toast says "Only the server owner can manage Trakt OAuth.", sign in to Agregarr with the server owner's Plex account and try again. Otherwise the code is wrong or expired, and the toast shows Trakt's reason or "Failed to exchange Trakt authorization code. Please verify the code and try again." Click **Connect with Trakt** again to get a fresh code.
 
 ## MDBList
 
@@ -135,7 +135,7 @@ MDBList publishes curated lists. Agregarr reads them through MDBList's API, whic
 ### What Agregarr uses it for
 
 - **MDBList Lists** collections. See [Lists](../collections/sources/lists.md#mdblist-lists).
-- **Networks Originals** collections, which use MDBList lists of productions from a streaming service. See [Networks](../collections/sources/networks.md).
+- **Networks Originals** collections, which use MDBList lists of a streaming service's own productions. See [Networks](../collections/sources/networks.md).
 - MDBList sources inside [Multiple Sources](../collections/sources/multiple-sources.md).
 
 ### Requirements
@@ -180,7 +180,7 @@ Nothing. Agregarr only reads lists.
 
 ### Limits
 
-- MDBList counts requests against your account. Its API reports the request allowance and running count for each key, so a large number of MDBList collections can use up the allowance.
+- MDBList counts requests against your account. Its API reports the request allowance and running count for each key, so a very large number of MDBList collections can use up the allowance.
 - Agregarr asks MDBList for up to 9,999 entries from a list in one request.
 
 ### If it didn't work
@@ -213,8 +213,7 @@ MyAnimeList provides its top anime charts.
 ### Connect
 
 1. Open **Settings > Sources** and find **MyAnimeList Settings**.
-2. Paste the Client ID into **MyAnimeList API Key**. The label says API Key, but this box takes the Client ID.
-    <!-- OPEN: M7 -->
+2. Paste the Client ID into **MyAnimeList Client ID**.
 3. Click **Test Connection**.
 
     **Check:** a green toast says **Connected to MyAnimeList successfully!**
@@ -225,15 +224,15 @@ MyAnimeList provides its top anime charts.
 
 === "Desktop"
 
-    ![MyAnimeList Settings with the MyAnimeList API Key box](../images/keys-myanimelist.png)
+    ![MyAnimeList Settings with the MyAnimeList Client ID box](../images/keys-myanimelist.png)
 
 === "Phone"
 
-    ![MyAnimeList Settings with the MyAnimeList API Key box, on a phone](../images/keys-myanimelist-phone.png)
+    ![MyAnimeList Settings with the MyAnimeList Client ID box, on a phone](../images/keys-myanimelist-phone.png)
 
 ### Options
 
-#### MyAnimeList API Key
+#### MyAnimeList Client ID
 
 Default: empty. Your application's Client ID. The box hides the value. **Test Connection** stays greyed out until the box contains a value. It asks MyAnimeList for five of the top-ranked anime using that value, without saving it.
 

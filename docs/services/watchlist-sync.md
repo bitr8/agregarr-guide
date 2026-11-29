@@ -10,7 +10,7 @@ Nothing is requested in Seerr. Agregarr only uses Seerr for the user list and wa
 
 ## Requirements
 
-- Seerr connected under **Settings > Downloads**. The two checkboxes stay greyed out until it's connected. See [Seerr](../services/seerr.md).
+- Seerr connected under **Settings > Downloads**. The two checkboxes stay greyed out until it's connected. See [Seerr](seerr.md).
 - At least one Radarr or Sonarr server connected under **Settings > Downloads**. See [Radarr](radarr.md) and [Sonarr](sonarr.md).
 - Users who exist in Seerr. Only Seerr users are synced.
 
@@ -28,13 +28,13 @@ Nothing is requested in Seerr. Agregarr only uses Seerr for the user list and wa
 
     **Check:** a toast reads "Watchlist sync settings saved successfully".
 
-=== "Desktop"
+    === "Desktop"
 
-    ![Plex Watchlist Sync with the owner box ticked and a Radarr and Sonarr server chosen](../images/watchlist-sync-form.png)
+        ![Plex Watchlist Sync with the owner box ticked and a Radarr and Sonarr server chosen](../images/watchlist-sync-form.png)
 
-=== "Phone"
+    === "Phone"
 
-    ![Plex Watchlist Sync on a phone](../images/watchlist-sync-form-phone.png)
+        ![Plex Watchlist Sync on a phone](../images/watchlist-sync-form-phone.png)
 
 7. Go to **Settings > Jobs** and click **Run Now** on **Plex Watchlist Sync** to try it straight away.
 
@@ -70,9 +70,9 @@ Default: **Select a folder...**, which uses the server's default root folder.
 
 #### Tags
 
-Default: none, which uses the server's own default tags. If you choose tags and then clear them all, the server's default tags stop applying and movies are added without tags. To use the server defaults again, choose the tags again by hand.
+Default: none, which uses the server's own default tags. If you choose tags and then clear them all, the server's default tags stop applying and movies are added without tags. To bring the server defaults back, choose the tags again by hand.
 
-Choose an existing tag or type a new name and select **Add new tag**. Radarr creates a new tag straight away, before you save.
+Choose an existing tag or type a new name and select **Add new tag**. Agregarr creates the new tag in Radarr straight away, before you save.
 
 #### Tag with Plex username
 
@@ -97,7 +97,7 @@ Default: ticked. Sets whether Sonarr puts each season of the added show in its o
 
 ### Last Sync
 
-A green badge under the form reading **Last Sync:** followed by the date and time of the last completed run, in your browser's time zone. It only appears after a run finishes.
+A green badge under the form reading **Last Sync:** followed by the date and time of the last completed run, in your browser's time zone. It only appears after a run finishes. When a run couldn't fetch some users' watchlists, a yellow line reading **Last sync problem:** sits under it and names each user and the error. If every user failed, the badge keeps the date of the last run that worked. The line clears after the next run with no failures.
 
 ### Save Changes
 
@@ -129,8 +129,7 @@ A TV show also needs a TVDB ID, which Agregarr looks up through TMDB. A show wit
 
 - It only adds. Removing an item from a watchlist or a user leaving Seerr doesn't remove anything from Radarr or Sonarr.
 - Agregarr reads watchlists through Seerr, not directly from Plex.
-- Agregarr reads each user's watchlist from Seerr in one request, with no page number. If Seerr only returns the first page, items further down a long watchlist are never added.
-<!-- OPEN: NEW: check live against a watchlist longer than one page (overseerr.ts:880 has no page parameter) -->
+- Agregarr reads every page of each user's watchlist from Seerr, up to 100 pages. Past that it logs a warning and skips the rest. If any page fails, that user's sync fails.
 - Shows are added whole. You can't choose individual seasons.
 - All users share one Radarr server and one Sonarr server.
 
@@ -142,10 +141,9 @@ A TV show also needs a TVDB ID, which Agregarr looks up through TMDB. A show wit
 
 - No server is chosen in either section. The log says "Watchlist sync enabled but no Radarr/Sonarr server selected for watchlist sync". The job still shows **Success**.
 - Every item is already in Radarr or Sonarr or appears on an exclusion list.
-- Seerr didn't answer. Agregarr logs the failure and carries on, so the job still shows **Success**.
+- Seerr didn't answer for a user. Agregarr logs the failure and carries on with the other users, so the job still shows **Success**. The reason appears on the form as **Last sync problem**, naming the user.
 
 **Items go to the wrong Radarr or Sonarr server.** Check the **Radarr Server** and **Sonarr Server** choices, then click **Save Changes** again.
-<!-- OPEN: NEW: addMovieToRadarr and addShowToSonarr treat serverId 0 as unset, so the first server added falls back to the default server -->
 
 **Movies arrive unmonitored or without a search.** The server's own settings apply until you change the checkboxes here. Tick or untick **Monitor by default** and **Search on add**, then click **Save Changes**.
 
@@ -155,7 +153,7 @@ A TV show also needs a TVDB ID, which Agregarr looks up through TMDB. A show wit
 
 - [Radarr](radarr.md)
 - [Sonarr](sonarr.md)
-- [Seerr](../services/seerr.md)
+- [Seerr](seerr.md)
 - [Settings](../Settings.md#downloads)
 - [Settings > Jobs](../Settings.md#jobs)
 - [Placeholders](../Placeholders.md)

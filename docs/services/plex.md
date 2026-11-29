@@ -1,13 +1,13 @@
 # Plex
 
-Agregarr needs Plex to work. It reads your movie and TV libraries, then builds collections, labels, sort titles and posters on the server. This page covers **Settings > Plex**, the libraries Agregarr can see and what it writes to your server.
+Plex is the one service Agregarr can't work without. Agregarr reads your movie and TV libraries, then builds collections, labels, sort titles and posters on the server. This page covers **Settings > Plex**, the libraries Agregarr can see and what it writes to your server.
 
 The setup wizard uses the same form in step 2. If you've finished the wizard, come back here when you need to change the connection.
 
 ## Requirements
 
 - A Plex Media Server that Agregarr can reach over the network. The Agregarr container needs access to the server's address and port. `localhost` inside the container points to the container itself, so use the server's IP address (for example `192.0.2.10`) or a name your network resolves.
-- The Plex account that owns the server. The first account to sign in to Agregarr becomes the admin. Agregarr uses that account's Plex sign-in for every call to your server.
+- The Plex account that owns the server. The first account to sign in to Agregarr becomes the admin, and Agregarr uses that account's Plex sign-in for every call to your server. Other Plex users can sign in only after you tick them under [Allowed Plex Users](reverse-proxy-api.md#allowed-plex-users).
 - At least one movie or TV library. Agregarr doesn't list other library types.
 
 ## Get the credentials
@@ -22,7 +22,7 @@ There's no key to copy. Agregarr stores the Plex sign-in it receives when you cl
 1. Go to **Settings > Plex**.
 2. Click the round arrow next to **Server**. Agregarr asks plex.tv for the servers your account owns, then tests each available route.
 
-    **Check:** a toast says "Plex server list retrieved successfully!" and the **Server** dropdown is no longer greyed out. Each line reads like `My Server (192.0.2.10) [local]`, with `[remote]` or `[secure]` where those apply. A line Agregarr can't reach is greyed out and ends with the reason.
+    **Check:** a toast says "Plex server list retrieved successfully!" and the **Server** dropdown is no longer greyed out. Each line reads like `My Server (192.0.2.10) [local]`, with `[remote]` where that applies. A secure route shows plex.tv's host name instead of the IP address and ends `[secure]`, such as `My Server (192-0-2-10.HASH.plex.direct) [local] [secure]`. A line Agregarr can't reach is greyed out and ends with the reason.
 
 3. Choose your server from the dropdown. Agregarr fills in **Hostname or IP Address**, **Port** and **Use SSL**. You can skip the dropdown and enter those three fields yourself.
 4. Click **Save Changes**.
@@ -47,7 +47,7 @@ The fields appear in this order.
 
 Default: none. This dropdown gets its list from plex.tv. It only shows servers owned by the admin's Plex account, with one line for each way Agregarr can reach a server. Reachable lines appear first, with secure ones ahead of plain ones.
 
-The dropdown starts greyed out and reads "Press the button to load available servers". Click the round arrow to fill it. Choosing a line only fills in the three fields below. Agregarr doesn't save the dropdown choice itself.
+The dropdown starts greyed out and reads "Press the button to load available servers". Click the round arrow to fill it. Once the list loads, **Manual configuration** is the selected entry above the server lines. Choosing a line only fills in the three fields below. Agregarr doesn't save the dropdown choice itself.
 
 ### Hostname or IP Address
 
@@ -63,7 +63,7 @@ Default: off. Tick it when Agregarr reaches Plex over `https`. Choosing a `[secu
 
 ### Web App URL
 
-Advanced. Optional. Default: empty, which means `https://app.plex.tv/desktop`. Agregarr saves this address, but nothing in Agregarr currently shows a link built from it. Changing it has no visible effect. Enter a full URL.
+Advanced. Optional. Default: empty, which means `https://app.plex.tv/desktop`. Agregarr saves this address, but nothing in Agregarr currently shows a link built from it. Changing it has no visible effect. It has to be a full URL.
 <!-- OPEN: NEW: Web App URL is saved and used by Media.setPlexUrls, but nothing in the UI or API consumes plexUrl, so the field has no visible effect -->
 
 ### Auto Empty Trash
@@ -75,7 +75,7 @@ Turn it off if you don't want Agregarr emptying a trash. If you don't use placeh
 
 ### Collection Sort Format
 
-Default: **Off (sort exactly as typed)**. This controls how Plex handles a leading "The", "A" or "An" when sorting collections. It only changes the sort title. The collection's name stays the same.
+Default: **Off (sort exactly as typed)**. This controls how Plex handles a leading "The", "A" or "An" when sorting collections. It only changes the sort title. The collection's name never changes.
 
 - **Strip (e.g. "The Accountant" → "Accountant")**: sorts as "Accountant".
 - **Move to End (e.g. "The Accountant" → "Accountant, The")**: sorts as "Accountant, The". This groups titles by article but splits a series: "Matrix Reloaded, The" sorts before "Matrix, The".
@@ -132,7 +132,7 @@ Agregarr only lists movie and TV libraries, so it doesn't write to your music or
 - Movie and TV libraries only.
 - Agregarr calls Plex using the admin account. If that account loses access to the server, every sync fails until it regains access and signs in to Agregarr again. Signing in refreshes the stored Plex sign-in. Using a different account doesn't help because Agregarr always uses the first admin's sign-in.
 - **Settings** is meant for the admin only.
-<!-- OPEN: M1: any signed-in Plex user can reach the settings API; the pages are admin-only, the routes are not -->
+<!-- OPEN: M1: any signed-in user (the owner or anyone ticked under Allowed Plex Users) can reach the settings API; the pages are admin-only, the routes are not (server/routes/index.ts:193 uses isAuthenticated only) -->
 
 ## If it didn't work
 

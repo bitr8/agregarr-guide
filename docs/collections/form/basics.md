@@ -72,8 +72,7 @@ Choosing **Coming Soon** also ticks **Placeholder Creation** and locks it on.
 
 ### Configure Settings {#configure-settings}
 
-Default: hidden. A warning appears below **Collection Type** when the source needs a key or connection that hasn't been saved. It names the service, for example "Trakt required." or "MDBList required." The **Configure Settings** button opens the matching settings page in a new tab. For **Seerr Requests**, the warning reads "Overseerr required." and the button opens **Settings > Sources**, while Seerr is configured under **Settings > Downloads**. See [Seerr Requests](../sources/activity.md#seerr-requests).
-<!-- OPEN: Q11 warning says Overseerr, not Seerr -->
+Default: hidden. A warning appears below **Collection Type** when the source needs a key or connection that hasn't been saved. It names the service, for example "Trakt required." or "MDBList required." The **Configure Settings** button opens the matching settings page in a new tab. For **Seerr Requests**, the warning reads "Seerr required." and the button opens **Settings > Downloads**, where Seerr is configured. See [Seerr Requests](../sources/activity.md#seerr-requests).
 
 <!-- OPEN: C29 -->
 
@@ -81,13 +80,15 @@ Default: hidden. A warning appears below **Collection Type** when the source nee
 
 Default: none ("Select sub-type..."). Required when the source has sub-types. Available choices depend on the type. Each source page lists its choices. Picking a sub-type fills **Collection Title Template** with its first preset when the box is empty. A grey line below the box describes the highlighted choice.
 
+**Filtered Plex Hub** has a sub-type box too, and the form won't save it until you pick one: **Recently Added**, **Recently Released**, **Recently Added Episodes (Shows)**, **Recently Added Episodes (Individual)** or **Recently Released Episodes (Individual)**.
+
 There is no sub-type box for **Networks Top 10**, **Networks Originals**, **Multiple Sources**, **Radarr Tag** or **Sonarr Tag**. Those sources have their own pickers.
 
 ### Library Selection {#library-selection}
 
 Default: none ("Select Libraries"). Required. A multi-select containing your Plex libraries and **All Libraries**, which selects each library separately. The rest of the form, starting with **Collection Title Template**, appears after you've chosen at least one library.
 
-The box appears once the source has the details it needs. That means a sub-type (**Filtered Plex Hub** needs none), a time period for the Trakt played, watched, collected and favorited lists, a validated address for custom lists, a chosen tag for **Radarr Tag** and **Sonarr Tag**, or two or more sources for **Multiple Sources**.
+The box appears once the source has the details it needs. That means a sub-type, a time period for the Trakt played, watched, collected and favorited lists, a validated address for custom lists, a chosen tag for **Radarr Tag** and **Sonarr Tag**, or two or more sources for **Multiple Sources**.
 
 Choose more than one library and Agregarr creates one collection in each. They're linked, so edits apply to all of them. See [Link and Unlink](#link-and-unlink). If you choose movie and TV libraries together, each library type gets its own **Collection Title Template** box when you select **Custom**.
 

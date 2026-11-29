@@ -131,18 +131,17 @@ Each affected hub is listed under its library with one of two instructions: "Dis
 
 The warning is text only. Make the change from **Add Collection** or the hub's **Edit** form. It stays hidden on a fresh install. See [Visibility and time restrictions](form/visibility.md) for the field.
 
-### Show Active only
+### Hide Inactive Not Shown in Plex {#show-active-only}
 
 **Default:** **Showing All**.
 
-A bar below the toolbar shows the current status on the left and a button on the right. It appears once you have any collections. Click **Show Active only** and the status changes to **Showing Active only**. The button changes to **Show All**.
+A bar below the toolbar shows the current status on the left and a button on the right. It appears once you have any collections. Click **Hide Inactive Not Shown in Plex** and the status changes to "Hiding inactive not shown in Plex". The button changes to **Show All**.
 
-An inactive collection is one whose time restriction puts it outside its window right now. With **Showing All**, it appears wherever its normal visibility puts it. With **Showing Active only**, it appears only where its inactive visibility settings put it. Collections set to be removed from Plex while inactive are hidden completely.
+An inactive collection is one whose time restriction puts it outside its window right now. With **Showing All**, it appears wherever its normal visibility puts it. With the filter on, it appears only where its inactive visibility settings put it, which is where Plex still shows it. Collections set to be removed from Plex while inactive are hidden completely.
 
 On **Library**, only removed collections are hidden. An inactive Plex default hub that isn't removed also appears there, even though default hubs are normally left off **Library**.
 
-If you create a time-restricted collection while **Showing Active only** is on and the collection is inactive, a pulsing hint reading "Click here to see inactive Collections" points at the button for 10 seconds.
-<!-- OPEN: NEW: Show Active only still lists inactive collections where their inactive visibility is on, so the name promises more than it does -->
+If you create a time-restricted collection while the filter is on and the collection is inactive, a pulsing hint reading "Click here to see inactive Collections" points at the button for 10 seconds.
 
 ## Library groups
 
@@ -157,7 +156,7 @@ The empty states read:
 
 ### Library header
 
-Shows the library name, followed by a grey badge with the row count, such as "12 items" or "1 item". It counts everything listed for that library on the current page, so the count changes with **Show Active only**.
+Shows the library name, followed by a grey badge with the row count, such as "12 items" or "1 item". It counts everything listed for that library on the current page, so the count changes with **Hide Inactive Not Shown in Plex**.
 
 ### Bulk Edit
 
@@ -246,7 +245,7 @@ Shows the collection's **Max Items**, for example **Items: 30**.
 
 ### Grab Missing Items
 
-Appears when **Grab Missing Movies** or **Grab Missing TV Shows** is on. See Missing items and placeholders.
+Appears when **Request Missing Movies** or **Request Missing TV Shows** is on. See Missing items and placeholders.
 
 ### Create Placeholders
 
@@ -533,8 +532,7 @@ Changes the same settings across multiple collections at once. It opens from **B
 
 The window has one row for each collection, hub and imported collection, with one column for each setting. Tick the rows you want to change. In the **Edit Selected** row at the bottom, set a value in any column and click **Save Changes**.
 
-Only the columns you change are applied, and only to the ticked rows. A value of **-** or an empty box leaves each collection unchanged. After saving, the window stays open and the **Edit Selected** row clears.
-<!-- OPEN: NEW: emptying a number box after typing in it sends a clear the server ignores, so the old value stays -->
+Only the columns you change are applied, and only to the ticked rows. A column you haven't touched leaves each collection unchanged. If you type a number and then empty the box, or pick a **Season Grab Order** and then go back to **-**, saving clears that setting on every ticked collection. After saving, the window stays open and the **Edit Selected** row clears.
 
 The tick box, **Collection Name** and **Library** remain visible while you scroll sideways. Clicking outside the window doesn't close it.
 
@@ -614,17 +612,17 @@ Picks **Yes**, **No** or **-**. On the form it is **Shuffle position on Home/Rec
 
 Picks **Default**, **Reverse**, **Random**, **IMDb ↓** or **IMDb ↑**. On the form it is **Item Order**, which has more choices with longer names. Collections only.
 
-### Download Mode
+### Download Method {#download-mode}
 
-Picks **Seerr** or **Direct**. On the form it is **Download Method**, with **Request via Seerr** and **Download via Radarr/Sonarr**. Collections only.
+Picks **Seerr** or **Direct**. Same as **Download Method** on the form, with **Request via Seerr** and **Download via Radarr/Sonarr**. Collections only.
 
-### Search Missing Movies
+### Request Missing Movies {#search-missing-movies}
 
-Picks **Yes**, **No** or **-**. On the form it is **Grab Missing Movies**. Collections only.
+Picks **Yes**, **No** or **-**. Same as **Request Missing Movies** on the form. Collections only.
 
-### Search Missing TV
+### Request Missing TV Shows {#search-missing-tv}
 
-Picks **Yes**, **No** or **-**. On the form it is **Grab Missing TV Shows**. Collections only.
+Picks **Yes**, **No** or **-**. Same as **Request Missing TV Shows** on the form. Collections only.
 
 ### Auto Approve Movies
 
@@ -666,9 +664,9 @@ A number from 0 to 100. On the form it is **Minimum Rotten Tomatoes rating** und
 
 A number from 0 to 100. On the form it is **Minimum Rotten Tomatoes audience rating** under **Grab Missing Items**. Collections only.
 
-### Unwatched Only
+### Create Smart Collection {#unwatched-only}
 
-Picks **Yes**, **No** or **-**. It turns the **Smart Collection** switch on or off. It doesn't change **Filter to Unwatched Items Only**. Collections only.
+Picks **Yes**, **No** or **-**. Same as the **Create Smart Collection** tick box under **Smart Collection** on the form. It turns the smart collection on or off. It doesn't change **Filter to Unwatched Items Only**. Collections only.
 
 ### Create Placeholders
 

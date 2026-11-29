@@ -62,7 +62,7 @@ With **Individual Users Requests (excl. server owner)**, sign in to Plex as one 
 
 ## If it didn't work
 
-- **The warning under Collection Type sends you to Settings > Sources.** Set up Seerr under **Settings > Downloads** using **Add Seerr Connection**.
+- **"Seerr required." shows under Collection Type.** Set up Seerr under **Settings > Downloads** using **Add Seerr Connection**. The warning's **Configure Settings** button opens that page.
 - **A person has no collection.** Their Seerr account isn't linked to Plex or they have no requests in this library. See [Activity sources](sources/activity.md#if-it-didnt-work).
 - **The statistics collection is empty.** Lower **Minimum Play Count**, raise **Number of Days** or check that you picked the library people watch.
 - **The form stops after Library Selection.** **Number of Days** is empty or no library is chosen.

@@ -55,8 +55,7 @@ To create or change a template, see [Poster editor](poster-editor.md). To use a 
 
 Agregarr crops uploaded posters to fill a 1000 by 1500 pixel poster. A 2:3 picture loses nothing. Other shapes have their edges trimmed.
 
-**Create New Poster** opens the editor, but a design saved there is only kept under **Posters > Collection Posters > Saved Posters**. Agregarr doesn't turn it into an image or put it on the collection.
-<!-- OPEN: NEW: Create New Poster saves a design with no rendered image and doesn't select it (see form/artwork.md) -->
+Designs saved in the poster editor stay under **Posters > Collection Posters > Saved Posters** and can't be put on a collection, because **Select Poster** only lists image files. For a designed poster, tick **Auto-generate Collection posters** and pick a template instead. See [Auto-generate Collection posters](form/artwork.md#auto-generate-collection-posters).
 
 ??? note "Add from URL limits"
 
@@ -122,12 +121,9 @@ Saving new colours doesn't rebuild a poster by itself. The poster only changes w
 
 The **Import** menu on **Posters > Collection Posters** has two source colour entries.
 
-**Export Source Colors** doesn't work at the moment. The downloaded file contains one default colour scheme instead of your colours. Importing it gives "Invalid JSON file format. Please select a valid source colors JSON file." Until that's fixed, set the colours on the other server by hand under **Customize Colors**.
-
-Once export is fixed, export from one server with **Import > Export Source Colors**. On the other server, choose **Import > Import Source Colors** and select the file.
+Export from one server with **Import > Export Source Colors**. The file holds the colours for every source. On the other server, choose **Import > Import Source Colors** and select the file.
 
 Import replaces the colours for every source included in the file. Sources that aren't in the file are left alone. Both **Import Template** and **Import Source Colors** open the same file picker. Agregarr tells them apart by the file ending: `.zip` for a template and `.json` for source colours.
-<!-- OPEN: NEW: Export Source Colors downloads one default colour scheme instead of the export file, because GET /source-colors/:sourceType is registered before GET /source-colors/export (sourceColors.ts:36 and :141) -->
 
 ## Where the files live
 

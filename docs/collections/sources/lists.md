@@ -263,8 +263,9 @@ Default: none, and it's the only sub-type. You then fill in **Custom MDBList Lis
 
 ### Custom MDBList List URL
 
-Default: empty, and required. Paste an address such as `https://mdblist.com/lists/username/list-name`. Addresses must start with `https://`.
-<!-- OPEN: NEW: MDBList Validate rejects numeric list addresses (/lists/123456) that the sync accepts -->
+Default: empty, and required. Paste an address such as `https://mdblist.com/lists/username/list-name`. An address with the list's number, such as `https://mdblist.com/lists/123456`, also works. Addresses must start with `https://`.
+
+**Validate** only reads a list's name from `username/list-name` addresses. With a numeric address the address check passes and the sync reads the list, but **Validate** reports that it couldn't extract a title.
 
 ### Validate
 
@@ -278,7 +279,7 @@ Click it after pasting an address. Agregarr reads the list's name and checks whe
 **If it didn't work:**
 
 - "MDBList required." under **Collection Type**, or "MDBList API key not configured" from **Validate**, means no key has been saved.
-- "Invalid MDBList list URL format" means the address doesn't match `mdblist.com/lists/username/list-name`.
+- "Invalid MDBList list URL format" means the address matches neither `mdblist.com/lists/username/list-name` nor `mdblist.com/lists/123456`.
 - "Invalid MDBList list URL or list not accessible" means MDBList didn't return the list. Check the list name and API key.
 
 ## TVDB Lists

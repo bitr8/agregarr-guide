@@ -53,7 +53,7 @@ Use `:latest` for Agregarr, or pin a release tag if you'd rather control when it
 
     **Check:** a green toast says **Fetching settings saved successfully!**
 
-6. Open **Settings > About**, find **Health Checks** and click **Run Now**. Saving the solver settings doesn't run the checks.
+6. Open **Settings > About**, find **Health Checks** and click **Run Now**. Saving the solver settings doesn't run the checks by itself.
 
     **Check:** a toast says **Health checks started.** A few seconds later, **Cloudflare Solver Connection** shows OK and its message reads "1/1 solver reachable".
 
@@ -111,7 +111,7 @@ Nothing. For each page, Agregarr asks the solver to load an address and return w
 
 ## How solvers behave
 
-- **No built-in browser once a solver exists.** Once you've configured at least one solver, Agregarr doesn't fall back to the built-in browser. If every solver is down, the health check reports it.
+- **No built-in browser once a solver exists.** Once you've configured at least one solver, Agregarr never falls back to the built-in browser. If every solver is down, the health check reports it.
 - **A failing solver is skipped for a while.** The first failure from a solver has no penalty. Agregarr tries it again on the next request. After two failures in a row, Agregarr skips that solver for that site for 1 minute. Each failure after that doubles the wait, up to 16 minutes. If the next failure happens more than 20 minutes after the last wait ended, the count starts again. A successful request also resets it. Agregarr keeps trying your other solvers.
 - **Pages are cached for 5 minutes.** Asking for the same page twice in a row sends only one request to the solver.
 - **FlixPatrol uses its platform page when the overview has no section.** When FlixPatrol's overview page has no section for a platform, Agregarr reads that platform's own Top 10 page. Peacock and Hulu use FlixPatrol's United States page.
@@ -120,7 +120,7 @@ Nothing. For each page, Agregarr asks the solver to load an address and return w
 ## Limits
 
 - **A solver can take a minute.** Agregarr waits up to about 70 seconds for each answer.
-- **A solver can load the page and still be refused.** The log says so, for example `solver loaded flixpatrol.com but the site returned HTTP 403`. If every solver fails and at least one was refused, the **Cloudflare Solver** health check stays red for up to 24 hours, or until a later fetch works. Agregarr only checks this when you have a Networks Top 10 collection. Restarting Agregarr clears it. This usually points to Cloudflare challenging your server's IP address. Run the solver through a VPN.
+- **A solver can load the page and still be refused.** The log says so, for example `solver loaded flixpatrol.com but the site returned HTTP 403`. If every solver fails and at least one was refused, the **Cloudflare Solver** health check stays red for up to 24 hours, or until a later fetch works. Agregarr only checks this when you have a Networks Top 10 collection. Restarting Agregarr clears it. This usually means Cloudflare is challenging your server's IP address. Run the solver through a VPN.
 - **There's no Test Connection button.** The health checks are the test. They run every 6 hours and when you click **Run Now**.
 
 ## If it didn't work

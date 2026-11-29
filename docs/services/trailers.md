@@ -84,7 +84,7 @@ Saves these four fields. The cookies file isn't a setting here. It's a file you 
 
 **YouTube Cookie Configuration** shows one message at the top. Agregarr checks the file each time you open the page:
 
-- **YouTube cookies file not found.** There is no `youtube-cookies.txt` in the config folder.
+- **YouTube cookies file not found.** There's no `youtube-cookies.txt` in the config folder.
 - **YouTube cookies file is not valid.** The file is empty, can't be read or doesn't start with the Netscape header. Agregarr ignores it and downloads without cookies.
 - **YouTube cookies file found.** Agregarr passes the file to every YouTube download and search.
 - **YouTube cookies are configured, but YouTube trailer downloads are disabled below.** The file is fine, but **Skip YouTube Trailer Downloads** is on, so nothing uses it.

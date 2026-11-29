@@ -211,8 +211,7 @@ Each kind returns something different:
 - **Collection:** the movies TMDB lists in it.
 - **List:** every item on the list, including movies and shows, in the list's order.
 - **Network:** TV shows from that network, most popular first.
-- **Company:** movies or shows from that company, most popular first, depending on whether the address ends in `/movie` or `/tv`.
-<!-- OPEN: NEW: TV company URL (/company/ID/tv) queries Discover with the company ID as a network (with_networks) instead of with_companies, tmdb.ts company branch -->
+- **Company:** movies or shows from that company, most popular first, depending on whether the address ends in `/movie` or `/tv`. A `/tv` address asks TMDB for shows made by that company, not shows on a network with that number.
 
 Match the library to the address. Network addresses return shows, so use a TV library. Collection addresses return movies, so use a movie library.
 
@@ -226,7 +225,7 @@ Until you click **Validate**, the first title template choice is **Validate URL*
 
 If TMDB doesn't recognise the address, you get "Invalid TMDB collection/list/network/company ID or not found".
 
-In **Multiple Sources**, this sub-type is called **Custom Collection**, and its address goes in the **Custom URL** box.
+In **Multiple Sources**, this sub-type has the same name, and its address goes in the **Custom URL** box.
 
 ## Random Lists
 

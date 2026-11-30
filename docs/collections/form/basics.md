@@ -266,7 +266,7 @@ Default: ticked. Shown for preset schedules. With it ticked, the cycle starts wh
 
 Every preset follows its start in the same way. Once weekly runs on the start date's weekday. Every 2 days, Every 3 days and Every 2 weeks count from that day. Once monthly, Every 3 months and Every 6 months follow the calendar, so a start on the 31st runs on the last day of shorter months. Daily and longer schedules keep the same clock time across daylight saving. Times use the server's time zone.
 
-Below the box, the form shows **Next sync** with the date and time of the next run. After you change the preset or start, it shows **First sync** instead. Nothing is shown when saving will run a sync straight away. Your browser works out this line, so it can be off by the time difference if the browser and server use different time zones. If Agregarr is down when a run is due, that run is skipped and the schedule continues from the next one.
+Below the box, the form shows **Next sync** with the date and time of the next run. After you change the preset or start, it shows **First sync** instead. Nothing is shown when saving will run a sync straight away. It uses the server's clock. If Agregarr is down when a run is due, that run is skipped and the schedule continues from the next one.
 
 A full sync skips collections with their own schedule. With **Start on next sync** unticked, the collection isn't filled early. Save it, then click the red **Needs Sync** icon on its row.
 

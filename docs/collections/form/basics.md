@@ -262,19 +262,23 @@ Default: empty. Shown when **Schedule** is **Custom Cron Expression**. Accepts a
 
 ### Start on next sync {#start-on-next-sync}
 
-Default: ticked. Shown for the preset schedules. When ticked, the cycle starts as soon as you save and repeats from that point. Unticking it reveals **Start date** and **Start time**, which let you base the cycle on a specific moment. One example is a "Best Movies This Year" collection that refreshes on 1 January.
+Default: ticked. Shown for preset schedules. With it ticked, the cycle starts when you save. Turning the schedule on or ticking this box again after unticking it runs one sync straight away. Changing the preset while it's ticked restarts the cycle from the time you save, without running a sync. Untick it to show **Start date** and **Start time**, which base the cycle on a specific moment. One example is a "Best Movies This Year" collection that refreshes on 1 January.
 
-Start date and Start time only affect Once daily (time only), Once weekly (always Monday at that time), Once monthly (that day of the month) and Once yearly. Presets shorter than a day ignore them. Every 2 days, Every 3 days, Every 2 weeks, Every 3 months and Every 6 months produce an hour step the scheduler can't run, so leave **Start on next sync** ticked for those. A full sync skips collections with their own schedule. To fill the collection before its schedule runs, save it and click the red **Needs Sync** icon on its row.
+Every preset follows its start in the same way. Once weekly runs on the start date's weekday. Every 2 days, Every 3 days and Every 2 weeks count from that day. Once monthly, Every 3 months and Every 6 months follow the calendar, so a start on the 31st runs on the last day of shorter months. Daily and longer schedules keep the same clock time across daylight saving. Times use the server's time zone.
+
+Below the box, the form shows **Next sync** with the date and time of the next run. After you change the preset or start, it shows **First sync** instead. Nothing is shown when saving will run a sync straight away. Your browser works out this line, so it can be off by the time difference if the browser and server use different time zones. If Agregarr is down when a run is due, that run is skipped and the schedule continues from the next one.
+
+A full sync skips collections with their own schedule. With **Start on next sync** unticked, the collection isn't filled early. Save it, then click the red **Needs Sync** icon on its row.
 
 ### Start date {#start-date}
 
-Default: `01-01`. Shown when **Start on next sync** is unticked. The day and month in DD-MM format.
+Default: `01-01`. Shown when **Start on next sync** is unticked, and required then. The day and month in DD-MM format. Dates that don't exist, such as `31-04`, are refused. `29-02` waits for the next 29 February for its first run, then runs on 28 February in years without one.
+
+The date always means the next time it comes round. Saving `01-01` in November means next January, with nothing running before then. A date a few days back, such as `25-11` saved on 29 November, means 25 November next year. This applies to every preset. Even **Every hour** or **Once daily** runs nothing until that date comes round. Check **First sync** before saving.
 
 ### Start time {#start-time}
 
-Default: `09:00`. Shown when **Start on next sync** is unticked. The time in 24-hour HH:MM format, for example `09:00` or `23:30`.
-
-<!-- OPEN: NEW: Start date and Start time only take effect for Once daily (time only), Once weekly (Mondays), Once monthly (day of month) and Once yearly; the other presets build an hour step the scheduler can't use (IndividualCollectionScheduler.ts generateCronWithStartDateTime) -->
+Default: `09:00`. Shown when **Start on next sync** is unticked, and required then. The time in 24-hour HH:MM format, for example `09:00` or `23:30`.
 
 ## Exclusions
 

@@ -52,7 +52,7 @@ Agregarr checks the window on every sync. Click **Sync Collections** to check th
     A collection can lag behind its window by up to one sync interval. Give it a shorter interval by ticking **Enable custom sync timing** under **Custom Sync Schedule** and choosing a **Schedule** such as **Every hour**. The full sync then skips this collection. Only its own schedule updates it.
 
 ??? note "Refresh once a year"
-    Tick **Enable custom sync timing**, choose **Once yearly**, untick **Start on next sync** and set **Start date** to `01-01`. Save it, then click the red circular-arrow icon on its row (its tooltip reads "Needs Sync") to fill it before then.
+    Tick **Enable custom sync timing**, choose **Once yearly**, untick **Start on next sync** and set **Start date** to `01-01`. **First sync** shows the coming 1 January. Save it, then click the red circular-arrow icon on its row (its tooltip reads "Needs Sync") to fill it before then.
 
 ## What it doesn't do
 

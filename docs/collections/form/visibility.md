@@ -201,21 +201,21 @@ Shown when **Custom Cron Expression** is selected in **Schedule**. Uses standard
 
 **Default:** ticked.
 
-Shown for presets. Untick it to base the schedule on a date and time you choose, such as a "Best Movies This Year" collection that updates on 1 January.
+Shown for presets. With it ticked, the cycle starts when you save. Untick it to base the schedule on a date and time you choose, such as a "Best Movies This Year" collection that updates on 1 January. The form shows **Next sync**, or **First sync** after you change the preset or start. Nothing is shown when saving will run a sync straight away. See [Add Collection form: the basics](basics.md#start-on-next-sync) for how each preset follows its start.
 
-**Sync Collections** skips collections with their own schedule, so it won't fill this collection early. To fill it before the scheduled time, save the collection and click the red **Needs Sync** icon on its row.
+**Sync Collections** skips collections with their own schedule. Saving with **Start on next sync** ticked runs a sync straight away. If you unticked it, save the collection and click the red **Needs Sync** icon on its row to fill it before the scheduled time.
 
 ### Start date
 
 **Default:** `01-01`.
 
-DD-MM with a leading zero on both parts. Shown when **Start on next sync** is unticked.
+DD-MM with a leading zero on both parts. Shown and required when **Start on next sync** is unticked. The date always means the next time it comes round, so `01-01` saved in November means next January.
 
 ### Start time
 
 **Default:** `09:00`.
 
-HH:MM in 24-hour time, for example `09:00` or `23:30`. Shown when **Start on next sync** is unticked.
+HH:MM in 24-hour time, for example `09:00` or `23:30`. Shown and required when **Start on next sync** is unticked.
 
 ## Missing items sections
 

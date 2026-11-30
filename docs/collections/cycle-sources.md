@@ -38,7 +38,7 @@ To change the list on a timetable, open the collection again. Find **Custom Sync
 
 ## Check it worked
 
-Click **Sync Collections**. If you turned on **Enable custom sync timing**, that skips the collection, so click the red **Needs Sync** arrow on its row instead. The first sync uses the first source. In Plex, the row uses that list's name, with your prefix in front. Each later sync moves to the next source and renames the same collection. After the last source, it starts again at the first.
+Click **Sync Collections**. Collections with **Enable custom sync timing** turned on are skipped. If you saved the collection with **Start on next sync** ticked, its first sync has already run. If you unticked it, click the red **Needs Sync** arrow on its row instead. The first sync uses the first source. In Plex, the row uses that list's name with your prefix in front. Each later sync moves to the next source and renames the same collection. After the last source, it starts again at the first.
 
 Only the active list exists as a collection. Agregarr doesn't fetch the others until their turn.
 

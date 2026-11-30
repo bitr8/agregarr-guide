@@ -197,12 +197,12 @@ The collection has its own sync counter. Each sync advances it by one.
     - **Every hour**, **Every 2 hours**, **Every 3 hours**, **Every 6 hours**, **Every 12 hours**
     - **Once daily**, **Every 2 days**, **Every 3 days**
     - **Once weekly**, **Every 2 weeks**
-    - **Once monthly** (every 30 days), **Every 3 months**, **Every 6 months**, **Once yearly**
+    - **Once monthly**, **Every 3 months**, **Every 6 months**, **Once yearly**
     - **Custom Cron Expression**
 
     You can also set a custom cron. Choose **Custom Cron Expression** and enter it under **Custom cron expression**. The example in the field is `0 9 * * MON`, which runs every Monday at 9 AM.
 
-    For preset schedules, **Start on next sync** is ticked by default. If the preset is an hour or longer and the box stays ticked, the cycle starts counting from the time you save. Saving a newly enabled schedule also runs a sync straight away, moving the collection to the next list immediately.
+    For preset schedules, **Start on next sync** is ticked by default. If it stays ticked, the cycle starts counting from the time you save. Saving a newly enabled schedule also runs a sync straight away, moving the collection to the next list immediately.
 
 Other actions can move the cycle, while some leave it alone:
 

@@ -1,6 +1,6 @@
 # Maintainerr Countdown
 
-Agregarr adds Maintainerr deletion countdowns to movie, show, and season posters: "DELETING IN 5 DAYS".
+Agregarr adds Maintainerr deletion countdowns to movie, show, and season posters, and to episode thumbnails: "DELETING IN 5 DAYS".
 
 ## Setup
 
@@ -52,6 +52,14 @@ Agregarr always draws countdown templates on seasons Maintainerr has scheduled. 
 
 ---
 
+## Episode thumbnails
+
+An episode in a Maintainerr collection of type Episode gets its own countdown, on any countdown template with the **Episode** target. No preset targets episodes, so this only happens with a template of your own. An episode only uses its own entry: a show's or season's date never lands on an episode Maintainerr hasn't scheduled.
+
+An episode's countdown is only updated while a template with the episode target is enabled. Remove the episode target from your only episode template and the last countdown stays on the thumbnail until the poster is reset.
+
+---
+
 ## Poster restore
 
 Agregarr saves the original season poster before drawing an overlay. On the library's next full overlay sync, it restores that poster if the season leaves its collection or the toggle is switched off. If the season no longer exists in Plex, Agregarr drops the saved copy instead. It only removes a saved copy after restoring the poster or confirming that the season is gone from Plex. Failed restores stay queued for the next run.
@@ -61,6 +69,8 @@ When **Season posters** is included in the library's full sync and a season post
 ---
 
 ## Safety
+
+Once Maintainerr has a hostname and API key, any failed request counts as an outage: Maintainerr down, a proxy error, a wrong URL base or API key. During an outage Agregarr leaves posters, seasons and episodes that draw a countdown exactly as they are, rather than stripping the countdown, and warns once per job. When the URL base or API key looks like the cause, the warning says so. Items without a countdown template render as normal.
 
 If Agregarr can't reach Maintainerr, or Maintainerr's reply contains no media lists, it skips the season pass. No season overlays are drawn, and no posters are restored. An empty list from a reachable Maintainerr means those seasons have left their collections, so Agregarr restores their posters.
 

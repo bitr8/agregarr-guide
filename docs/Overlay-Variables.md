@@ -214,7 +214,7 @@ These variables are in the **Seerr** group and come from Seerr's request list. T
 | **Seerr Request Status**, **Seerr 4K Request Status** | `pending`, `approved`, `declined`, `failed`, `completed` or `none`. | Movies, shows, seasons, episodes |
 | **Seerr Requested Seasons (TV)**, **Seerr 4K Requested Seasons (TV)** | The requested season numbers, for example `1,2`. Declined seasons are left out. | Shows, seasons, episodes |
 | **Seerr Pending Season Count (TV)**, **Seerr 4K Pending Season Count (TV)** | How many seasons are waiting for approval, for example `1`. | Shows, seasons, episodes |
-| **Seerr Approved Season Count (TV)**, **Seerr 4K Approved Season Count (TV)** | How many seasons are approved but not available yet, for example `1`. | Shows, seasons, episodes |
+| **Seerr Approved Season Count (TV)**, **Seerr 4K Approved Season Count (TV)** | How many seasons are approved but not completed yet, for example `1`. | Shows, seasons, episodes |
 | **Seerr Media Status**, **Seerr 4K Media Status** | Seerr's own availability: `unknown`, `pending`, `processing`, `partially_available`, `available` or `deleted`. Empty when there's no request. | Movies, shows, seasons, episodes |
 
 ### Episode media

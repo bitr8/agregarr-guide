@@ -58,9 +58,9 @@ On movie posters and episode cards, the other file details, such as **Resolution
 The **Seerr** fields come from Seerr's request list, so they show whether someone asked for a title and where that request is up to. They are separate from download activity and from what's in Plex. They need Seerr connected under [Seerr](services/seerr.md).
 
 - **Seerr Requested** is true when at least one request covers the item, even a declined one.
-- **Seerr Request Status** is `pending`, `approved`, `declined`, `failed`, `completed` or `none`. Seerr moves a request, and each requested season, to `completed` once it's available, so `approved` means approved and not available yet.
+- **Seerr Request Status** is `pending`, `approved`, `declined`, `failed`, `completed` or `none`. Seerr moves a request, and each requested season, to `completed` when it sees the title become available. Older movie requests can stay at `approved` long after the movie arrived.
 - **Seerr Requested Seasons (TV)** lists the requested season numbers. Declined seasons are left out.
-- **Seerr Pending Season Count (TV)** and **Seerr Approved Season Count (TV)** count the seasons waiting for approval, and the seasons approved but not available yet.
+- **Seerr Pending Season Count (TV)** and **Seerr Approved Season Count (TV)** count the seasons waiting for approval, and the seasons approved but not completed yet.
 - **Seerr Media Status** is Seerr's own availability for a requested item: `unknown`, `pending`, `processing`, `partially_available`, `available` or `deleted`. **Seerr 4K Media Status** is the same for the 4K copy. On season and episode artwork, both describe the whole show. They're empty when no request, normal or 4K, covers the item.
 - The other fields each have a 4K twin (**Seerr 4K Requested**, **Seerr 4K Request Status** and so on) that reads only 4K requests. The plain ones read only normal requests.
 
@@ -72,14 +72,24 @@ To mark anything waiting for approval:
 Seerr Request Status equals pending
 ```
 
-To mark shows with an approved season that isn't available yet:
+To mark shows with an approved season you're still waiting on:
 
 ```
 Media Type (movie/show) equals show
 AND Seerr Approved Season Count (TV) greater than 0
 ```
 
-Use the count rather than **Seerr Request Status** for that: a show with one season pending and another approved reads `pending`. For movies, use `Seerr Request Status` `equals` `approved`. A season moves to `completed` when Seerr's own Plex sync sees it, so expect a short lag.
+Use the count rather than **Seerr Request Status** for that: a show with one season pending and another approved reads `pending`. A season moves to `completed` when Seerr's own Plex sync sees the whole season, so seasons that haven't aired or are partly downloaded still count, and there can be a short lag.
+
+To mark approved movies you're still waiting on:
+
+```
+Media Type (movie/show) equals movie
+AND Seerr Request Status equals approved
+AND Seerr Media Status not equals available
+```
+
+The last rule leaves out older requests that still say `approved` for a movie you already have. Don't add it to the show rule: Seerr can call a show available while a newly approved season is still missing.
 
 Agregarr reads the request list once per overlay run, and only when an enabled template uses a Seerr field. Libraries whose templates don't use them make no Seerr calls. The list is kept for 10 minutes and shared with **Test Specific Media**, so a request made in that time may not show yet. A collection sync reads it fresh.
 

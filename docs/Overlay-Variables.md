@@ -37,7 +37,7 @@ Variables that hold a whole number get a **Number Format** dropdown under the va
 - **Pad to 2 digits (05)**: adds a leading zero up to two digits.
 - **Pad to 3 digits (005)**: adds leading zeros up to three digits.
 
-It is offered on these variables only: **Season Number**, **Episode Number**, **Total Seasons (TV)**, **Seasons in Plex (TV)**, **Missing Episode Count (TV)**, **Episode Count**, **4K Episode Count**, **HD Episode Count**, **SD Episode Count**, **Unknown Resolution Episode Count**, **HDR Episode Count**, **DV Episode Count**, **Multi-Version Episode Count**, **Versions**, **View Count**, **IMDb Top 250 Rank**, **Days Since Release (incl. release day)**, **Days Until Release**, **Days Until Next Episode (TV)**, **Days Until Next Season (TV)**, **Episodes Airing Today**, **Today's Season Number**, **Today's Episode Number**, **Last Aired Season Number**, **Last Aired Episode Number**, **Episodes on Last Air Day**, **Episodes on Next Air Day**, **Next Finale Season Number**, **Next Finale Episode Number**, **Next Undownloaded Season Number**, **Next Undownloaded Episode Number**, **Days Until Next Undownloaded Episode**, **Days Since Last Episode Aired**, **Days Until Next Finale**, **Days Since Last Finale** (all **(TV) - Show Poster**), **Days Since Added**, **Days Since Last Played** and **Days Since Last Episode Added**. Variables that can be negative or hold a fraction don't get it, such as the **Days Since ... Release (Movies, negative before the date)** counts, **Days Since Next Season Premiered (TV)** and **Days Until Maintainerr Action**. Neither do years, runtimes, vote counts, percentages, file sizes, video and audio details, resolution, dates, ratings, scores, text variables or **Collection Rank**. If you change a segment to one of those variables, its format is reset to **Plain (5)**. A number that is already wider than the padding is left alone, so `123` stays `123` with **Pad to 2 digits (05)**. Negative numbers are never padded.
+It is offered on these variables only: **Season Number**, **Episode Number**, **Total Seasons (TV)**, **Seasons in Plex (TV)**, **Missing Episode Count (TV)**, **Episode Count**, **4K Episode Count**, **HD Episode Count**, **SD Episode Count**, **Unknown Resolution Episode Count**, **HDR Episode Count**, **DV Episode Count**, **Multi-Version Episode Count**, **Versions**, **View Count**, **IMDb Top 250 Rank**, **Days Since Release (incl. release day)**, **Days Until Release**, **Days Until Next Episode (TV)**, **Days Until Next Season (TV)**, **Episodes Airing Today**, **Today's Season Number**, **Today's Episode Number**, **Last Aired Season Number**, **Last Aired Episode Number**, **Episodes on Last Air Day**, **Episodes on Next Air Day**, **Next Finale Season Number**, **Next Finale Episode Number**, **Next Undownloaded Season Number**, **Next Undownloaded Episode Number**, **Days Until Next Undownloaded Episode**, **Days Since Last Episode Aired**, **Days Until Next Finale**, **Days Since Last Finale** (all **(TV)**), **Days Since Episode Aired (TV) - Episode**, **Days Since Season Completed (TV) - Season Poster**, **Released Episodes (TV) - Season Poster**, **Released Episodes on File (TV) - Season Poster**, **Released Episodes Missing (TV)**, **Released Seasons (TV) - Show Poster**, **Complete Seasons (TV) - Show Poster**, **Released Seasons Missing (TV) - Show Poster**, **Partly Downloaded Released Seasons (TV) - Show Poster**, **Days Since Added**, **Days Since Last Played** and **Days Since Last Episode Added**. Most variables that can be negative or hold a fraction don't get it, such as the **Days Since ... Release (Movies, negative before the date)** counts, **Days Since Next Season Premiered (TV)** and **Days Until Maintainerr Action**. Neither do years, runtimes, vote counts, percentages, file sizes, video and audio details, resolution, dates, ratings, scores, text variables, the **Seerr** season counts or **Collection Rank**. If you change a segment to one of those variables, its format is reset to **Plain (5)**. A number that is already wider than the padding is left alone, so `123` stays `123` with **Pad to 2 digits (05)**. Negative numbers are never padded.
 
 A variable left on **Plain**, and every template saved before this option existed, prints exactly as before. The canvas shows the padded number, including the sample value it uses when it has no real item to read.
 
@@ -85,13 +85,32 @@ On an episode card, both numbers come from Plex, so Specials show season `0` (`S
 
 ### On season and episode artwork
 
-Season and episode artwork don't get the release date variables, the TV schedule variables (next episode, next season, episodes airing today, last aired and finales), **Missing Episode Count (TV)**, or the Radarr and Sonarr status fields. Those stay empty there, so a template that needs them is skipped. **Total Seasons (TV)** and the show's TMDB details carry over from the show.
+Season and episode artwork get the today, last aired, finale and next undownloaded fields for their own season or episode, plus some fields of their own. See [the next section](#episodes-airing-today-last-aired-and-finales-also-in-the-coming-soon-group).
+
+They don't get:
+
+- the release date variables
+- the next episode and next season dates and countdowns, or **Days Since Next Season Premiered (TV)**
+- **Next Episode Already Downloaded (TV) - Show Poster** and **Next Season Premiere Already Downloaded (TV) - Show Poster**
+- **Missing Episode Count (TV)**, **Is Monitored**, **In Sonarr** and **Sonarr Tags**
+
+Those stay empty there. A template that displays one is skipped, but a **not equals** rule on one still matches. **Downloaded** isn't checked against Sonarr on season and episode artwork, so it reads `true` for anything that isn't a placeholder. **Total Seasons (TV)** and the show's TMDB details carry over from the show.
 
 ---
 
 ## Episodes airing today, last aired and finales (also in the Coming Soon group)
 
-These fields come from Sonarr's episode list, so they only appear for shows Sonarr tracks. Shows that aren't in Sonarr get none of them. Specials and episodes without an air date don't count. Days use calendar days in your server's time zone, the same as the other day counts. In the editor, they end in **- Show Poster** because only show posters get them for now.
+These fields come from Sonarr's episode list, so they only appear for shows Sonarr tracks. Shows that aren't in Sonarr get none of them. Specials don't count, and Specials seasons and episodes get no values. Episodes without an air date don't count either, except towards [season completion](#season-completion-and-missing-episodes). Days use calendar days in your server's time zone, the same as the other day counts.
+
+Most of these fields work on show, season and episode artwork, and each one only looks at what the artwork is for:
+
+- **Show posters** look at the whole show.
+- **Season posters** look at their own season. **Episodes Airing Today (TV)** is the number of that season's episodes airing today.
+- **Episode cards** look at their own episode. **Episodes Airing Today (TV)** is `1` on its air day and `0` on other days.
+
+A field whose name ends in **- Show Poster**, **- Season Poster** or **- Episode** only has a value on that artwork.
+
+Seasons and episodes are matched by their numbers in Plex. If Plex orders a show differently from Sonarr, as can happen with anime, a field can describe the wrong season or episode, or stay empty.
 
 <a id="episodes-that-arrive-early"></a>
 
@@ -100,31 +119,64 @@ These fields come from Sonarr's episode list, so they only appear for shows Sona
 Every date and day count in this section follows the broadcast schedule in Sonarr, even when Sonarr downloaded the episode early. If an early streaming release lands on Friday for a Monday broadcast, Monday is still its airing day, and the countdown still counts to Monday. To tell whether you already have it, use these:
 
 - **Next Episode Already Downloaded (TV) - Show Poster** and **Next Season Premiere Already Downloaded (TV) - Show Poster**: `true` when Sonarr already has a file for the episode the next episode or next season countdown points at. They don't check Plex, though Sonarr having the file usually means it's in Plex within minutes. They're empty when Sonarr doesn't track the show, when there's no countdown, or when the countdown's episode isn't in Sonarr's episode list, so use `not equals` `true` to hide a countdown, not `equals` `false`. These are yes/no fields for conditions.
-- **Days Until Next Undownloaded Episode (TV) - Show Poster**, with **Next Undownloaded Episode Date (TV) - Show Poster**, **Next Undownloaded Season Number (TV) - Show Poster** and **Next Undownloaded Episode Number (TV) - Show Poster**: the next scheduled episode you don't have yet, skipping any that arrived early. If episode 2 airs in 4 days but is already downloaded and episode 3 airs in 11 days, this reads `11`, while **Days Until Next Episode (TV)** reads `4`. Episodes Sonarr isn't monitoring, or that belong to a show Sonarr isn't monitoring, are skipped because they won't download. An undownloaded episode scheduled today reads `0` all day, even after it airs. Missing episodes from earlier days aren't counted here; **Missing Episode Count (TV)** covers those.
+- **Days Until Next Undownloaded Episode (TV)**, with **Next Undownloaded Episode Date (TV)**, **Next Undownloaded Season Number (TV)** and **Next Undownloaded Episode Number (TV)**: the next scheduled episode you don't have yet, skipping any that arrived early. If episode 2 airs in 4 days but is already downloaded and episode 3 airs in 11 days, this reads `11`, while **Days Until Next Episode (TV)** reads `4`. Episodes Sonarr isn't monitoring, or that belong to a show Sonarr isn't monitoring, are skipped because they won't download. An undownloaded episode scheduled today reads `0` all day, even after it airs. Missing episodes from earlier days aren't counted here; **Missing Episode Count (TV)** covers those on show posters, and **Released Episodes Missing (TV)** on show and season posters.
 
 | Variable | What it contains | Applies to |
 |----------|------------------|------------|
-| **Episodes Airing Today (TV) - Show Poster** | The number of episodes airing today, for example `1`, whether they've aired yet or not. `0` on other days. A show at 20:00 still reads `1` at 21:00, then reads `0` once the poster is next processed after midnight. | TV shows |
-| **Today's Season Number (TV) - Show Poster**, **Today's Episode Number (TV) - Show Poster** | The first of today's episodes, for example `4` and `1`. Empty on days with no episode. | TV shows |
-| **Last Aired Episode Date (TV) - Show Poster** | When the most recent episode aired. It takes a **Date Format**. | TV shows |
-| **Days Since Last Episode Aired (TV) - Show Poster** | The number of days since that episode, for example `2`. `0` for the rest of the day it aired. | TV shows |
-| **Last Aired Season Number (TV) - Show Poster**, **Last Aired Episode Number (TV) - Show Poster** | The most recent episode's numbers. When a full season drops at once, this is the last one, for example `8`. | TV shows |
-| **Episodes on Last Air Day (TV) - Show Poster** | The number of episodes that aired on the same day, for example `8` when a whole season dropped together. | TV shows |
-| **Episodes on Next Air Day (TV) - Show Poster** | The number of episodes still to air on the next day that has one, for example `10`. Empty when nothing is scheduled. | TV shows |
-| **Next Finale Type (TV) - Show Poster** | `season`, `series` or `midseason`, for the next finale Sonarr knows about. Empty when none is flagged. | TV shows |
-| **Next Finale Date (TV) - Show Poster** | When that finale airs. It takes a **Date Format**. | TV shows |
-| **Days Until Next Finale (TV) - Show Poster** | The number of days until it, for example `6`. `0` for all of finale day, before and after it airs. | TV shows |
-| **Next Finale Season Number (TV) - Show Poster**, **Next Finale Episode Number (TV) - Show Poster** | Its numbers, for example `2` and `10`. | TV shows |
-| **Last Finale Type (TV) - Show Poster**, **Last Finale Date (TV) - Show Poster** | The type and date of the most recent finale that has aired. | TV shows |
-| **Days Since Last Finale (TV) - Show Poster** | The number of days since it, for example `3`. `0` for the rest of finale day. | TV shows |
+| **Episodes Airing Today (TV)** | The number of episodes airing today, for example `1`, whether they've aired yet or not. `0` on other days. A show at 20:00 still reads `1` at 21:00, then reads `0` once the poster is next processed after midnight. | Shows, seasons and episodes |
+| **Today's Season Number (TV)**, **Today's Episode Number (TV)** | The first of today's episodes, for example `4` and `1`. Empty on days with no episode. | Shows, seasons and episodes |
+| **Last Aired Episode Date (TV)** | When the most recent episode aired. It takes a **Date Format**. | Shows, seasons and episodes |
+| **Days Since Last Episode Aired (TV)** | The number of days since that episode, for example `2`. `0` for the rest of the day it aired. | Shows, seasons and episodes |
+| **Last Aired Season Number (TV)**, **Last Aired Episode Number (TV)** | The most recent episode's numbers. When a full season drops at once, this is the last one, for example `8`. | Shows, seasons and episodes |
+| **Episodes on Last Air Day (TV)** | The number of episodes that aired on the same day, for example `8` when a whole season dropped together. | Shows, seasons and episodes |
+| **Episodes on Next Air Day (TV)** | The number of episodes still to air on the next day that has one, for example `10`. Empty when nothing is scheduled. | Shows, seasons and episodes |
+| **Next Finale Type (TV)** | `season`, `series` or `midseason`, for the next finale Sonarr knows about. Empty when none is flagged. | Shows, seasons and episodes |
+| **Next Finale Date (TV)** | When that finale airs. It takes a **Date Format**. | Shows, seasons and episodes |
+| **Days Until Next Finale (TV)** | The number of days until it, for example `6`. `0` for all of finale day, before and after it airs. | Shows, seasons and episodes |
+| **Next Finale Season Number (TV)**, **Next Finale Episode Number (TV)** | Its numbers, for example `2` and `10`. | Shows, seasons and episodes |
+| **Last Finale Type (TV)**, **Last Finale Date (TV)** | The type and date of the most recent finale that has aired. | Shows, seasons and episodes |
+| **Days Since Last Finale (TV)** | The number of days since it, for example `3`. `0` for the rest of finale day. | Shows, seasons and episodes |
+| **Episode Air Date (TV) - Episode** | When the episode airs or aired. It takes a **Date Format**. | Episodes |
+| **Days Since Episode Aired (TV) - Episode** | The number of days since the episode's air day, for example `3`. Negative before it, and `0` for that whole day. | Episodes |
+| **Episode Finale Type (TV) - Episode** | `season`, `series` or `midseason` when Sonarr flags this episode as a finale, before or after it airs. Empty on other episodes. | Episodes |
 
 Finales come only from Sonarr's finale flag, which Sonarr gets from TheTVDB. Agregarr doesn't guess a finale from the show's status or the last episode listed. The flag is occasionally missing or attached to the wrong episode. Agregarr uses it as it is.
 
 On finale day, the next finale fields point to today's finale all day. Once it has aired, the last finale fields point to it as well. That lets you show `FINALE TODAY` all day, then `FINALE 3 DAYS AGO` afterwards.
 
-Sonarr's episode list is only fetched in libraries where a show-poster template uses one of these fields, a next episode or next season field, the release date fields, **Season Number** or **Episode Number** on a show poster, or **Days Since Next Season Premiered (TV)**. That's at most one episode list per tracked show per run, from each Sonarr instance that has the show. The two downloaded fields on their own only fetch it for shows with an upcoming episode. If Sonarr can't be reached, the show keeps its current poster until the next run.
+Sonarr's episode list is only fetched when a template for that artwork uses one of the fields in this section. On show posters, a next episode or next season field, the release date fields, **Season Number**, **Episode Number** and **Days Since Next Season Premiered (TV)** fetch it too. That's at most one episode list per tracked show per run, from each Sonarr instance that has the show, shared between the show, its seasons and its episodes. The two downloaded fields on their own only fetch it for shows with an upcoming episode. If Sonarr can't be reached, artwork that needs the list stays as it is until the next run.
 
 A poster only changes when it's processed again, either by the full overlay run or when a collection sync touches the item. Quick sync only handles items that don't have overlays yet. With the full run's default schedule of 03:00, a `TODAY` badge can appear and clear up to three hours after midnight. If that matters, run it more often under **Settings > Jobs**.
+
+### Season completion and missing episodes
+
+These fields show whether a season has finished airing, and which released episodes Sonarr has no file for.
+
+**Season Release Status (TV) - Season Poster** is one of:
+
+- `upcoming`: none of the season's episodes have aired.
+- `airing`: some of the episodes Sonarr lists have aired, but not all. An episode without an air date counts as not aired.
+- `complete`: every episode Sonarr lists has aired, and either one of them is flagged as a season or series finale, or a later season has started.
+
+It's empty when every listed episode has aired, but Sonarr flags no season or series finale and no later season has started. Sonarr may not list the rest of the season yet, so Agregarr doesn't guess. A `midseason` flag doesn't complete a season.
+
+| Variable | What it contains | Applies to |
+|----------|------------------|------------|
+| **Season Release Status (TV) - Season Poster** | `upcoming`, `airing` or `complete`, as above. | Seasons |
+| **Season Completed Date (TV) - Season Poster** | The scheduled date of the season's last episode. It takes a **Date Format**. Empty unless the season is `complete`. | Seasons |
+| **Days Since Season Completed (TV) - Season Poster** | The number of days since that date, for example `12`. | Seasons |
+| **Released Episodes (TV) - Season Poster** | The number of episodes that have aired, for example `10`. | Seasons |
+| **Released Episodes on File (TV) - Season Poster** | How many of those Sonarr has a file for, for example `7`. | Seasons |
+| **Released Episodes Missing (TV)** | How many released episodes Sonarr has no file for, for example `3`. A show poster adds up every season. | Shows and seasons |
+| **Season Local Status (TV) - Season Poster** | `all`, `partial` or `none`, for how many of the released episodes Sonarr has. Empty until an episode has aired. | Seasons |
+| **Released Seasons (TV) - Show Poster** | The number of seasons with at least one aired episode, for example `4`. | Shows |
+| **Complete Seasons (TV) - Show Poster** | The number of seasons that are `complete`, for example `3`. | Shows |
+| **Released Seasons Missing (TV) - Show Poster** | The number of released seasons with none of their released episodes on file, for example `1`. | Shows |
+| **Partly Downloaded Released Seasons (TV) - Show Poster** | The number of released seasons with some of their released episodes on file, but not all, for example `1`. | Shows |
+
+The counts include every released episode, whether Sonarr monitors it or not. **Missing Episode Count (TV)** only counts monitored ones. An episode counts as released from its scheduled air time, so an early download isn't counted until then. The files are the ones Sonarr has, not what's in Plex.
+
+For ready-made rules, see [Overlay Conditions](Overlay-Conditions.md#season-complete).
 
 ---
 
@@ -151,6 +203,19 @@ A poster only changes when it's processed again, either by the full overlay run 
 Pick **Collection Rank** under the **Collection** heading, then choose a collection from **Rank within collection**. The list includes your Agregarr collections and Plex collections, with Plex collections marked **(Plex)**, grouped by library. It doesn't include filtered hubs, Coming Soon collections, or collections that create several Plex collections.
 
 The rank follows the collection's sort order in Plex. Items outside the collection don't get a number. Ranks never appear on season or episode artwork. The editor previews the rank as `3`. Collection Rank isn't offered in conditions; use **Collection** in the **Collections** group to test membership.
+
+### Seerr requests
+
+These variables are in the **Seerr** group and come from Seerr's request list. They need [Seerr](services/seerr.md) connected. See [Overlay Conditions](Overlay-Conditions.md#seerr-requests) for how requests are matched and when the list is read.
+
+| Variable | What it contains | Applies to |
+|----------|------------------|------------|
+| **Seerr Requested**, **Seerr 4K Requested** | `true` when there's a request for the item, otherwise `false`. Empty when Seerr isn't connected or can't be reached, or the item has no TMDB ID in Plex. | Movies, shows, seasons, episodes |
+| **Seerr Request Status**, **Seerr 4K Request Status** | `pending`, `approved`, `declined`, `failed`, `completed` or `none`. | Movies, shows, seasons, episodes |
+| **Seerr Requested Seasons (TV)**, **Seerr 4K Requested Seasons (TV)** | The requested season numbers, for example `1,2`. Declined seasons are left out. | Shows, seasons, episodes |
+| **Seerr Pending Season Count (TV)**, **Seerr 4K Pending Season Count (TV)** | How many seasons are waiting for approval, for example `1`. | Shows, seasons, episodes |
+| **Seerr Approved Season Count (TV)**, **Seerr 4K Approved Season Count (TV)** | How many seasons are approved but not available yet, for example `1`. | Shows, seasons, episodes |
+| **Seerr Media Status**, **Seerr 4K Media Status** | Seerr's own availability: `unknown`, `pending`, `processing`, `partially_available`, `available` or `deleted`. Empty when there's no request. | Movies, shows, seasons, episodes |
 
 ### Episode media
 

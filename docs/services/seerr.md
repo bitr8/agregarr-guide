@@ -6,6 +6,7 @@ Connect Seerr to let Agregarr request missing collection titles and read what yo
 
 - **Requests for missing titles.** A collection set to **Request via Seerr** creates a Seerr request for each missing title. Requests can need approval or be approved automatically. See [Grab Missing Items](../collections/form/visibility.md#grab-missing-items-auto-request).
 - **Reading requests.** **Seerr Requests** collections list the titles your users requested ([Activity sources](../collections/sources/activity.md#seerr-requests)). Agregarr also reads existing Seerr requests so it doesn't request the same title twice.
+- **Request status for overlays.** The **Seerr** fields show whether a title was requested and where that request is up to. See [Overlay Conditions](../Overlay-Conditions.md#seerr-requests).
 - **Keeping placeholders out of "available".** Seerr treats a placeholder file as real media and marks the title available, which stops anyone requesting it. Agregarr can add two ignore patterns to Seerr to stop that. See [Keep placeholder ignore patterns in Seerr](#keep-placeholder-ignore-patterns-in-seerr).
 
 The setup wizard recommends Seerr over Radarr and Sonarr. You can set up both, then choose per collection. See [Radarr](radarr.md) and [Sonarr](sonarr.md).

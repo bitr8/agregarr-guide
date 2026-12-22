@@ -22,10 +22,11 @@ Each rule has a field, operator, and value. The dropdown groups fields like this
 | Collections | **Collection** (membership in an Agregarr or Plex collection) |
 | Status | **Media Type (movie/show)**, **Days Until Release**, **Release Date Is Estimated**, **Downloaded**, **Is Monitored**, **Total Seasons (TV)**, **Missing Episode Count (TV)**, **Radarr Tags**, **Plex Label**, **Days Until Maintainerr Action** |
 | Episode Media | **4K Episode %**, **HD Episode Count**, **SD Episode Count**, **HDR Episode Count**, **Multi-Version Episode Count**, **Days Since Last Episode Added**, **Show Resolution (Raw)**, **Show HDR (Raw)** |
+| Seerr | **Seerr Requested**, **Seerr Request Status**, **Seerr Requested Seasons (TV)**, **Seerr Pending Season Count (TV)**, **Seerr Approved Season Count (TV)**, **Seerr Media Status**, and the same fields for 4K requests (**Seerr 4K Request Status** and so on) |
 
 The **Status** group also contains the movie release date fields: **Theatrical Release Date (Movies)**, **Digital Release Date (Movies)**, **Physical Release Date (Movies)**, the matching **Days Since ... Release** fields, **Days Since Home Release** and **Release Date Source (digital/physical/estimate)**. Release dates are stored as `YYYY-MM-DD`, so **begins with** `2026-12` matches December 2026. Days-since values go negative before the date. To test how long ago something was added or played, use **Days Since Added**, **Days Since Last Played** or **Days Since Last Episode Added**. [Overlay Variables](Overlay-Variables.md) lists what each field contains.
 
-The **Status** group also includes the Sonarr episode fields, such as **Episodes Airing Today (TV) - Show Poster**, **Days Until Next Finale (TV) - Show Poster** and **Next Finale Type (TV) - Show Poster**. These work on show posters only. **Next Episode Already Downloaded (TV) - Show Poster** and **Next Season Premiere Already Downloaded (TV) - Show Poster** are yes/no fields; use **not equals** **true** to hide a countdown for something you already have, since shows Sonarr doesn't track have no value. For the finale type, use **equals** (`Next Finale Type (TV) - Show Poster` `equals` `series`). A **not equals** rule also matches shows with no finale flagged because the field is absent for those shows.
+The **Status** group also includes the Sonarr episode fields, such as **Episodes Airing Today (TV)**, **Days Until Next Finale (TV)** and **Next Finale Type (TV)**. These work on show, season and episode artwork, and each one covers only that show, season or episode. Fields ending in **- Show Poster**, **- Season Poster** or **- Episode** only have a value on that artwork. See [Overlay Variables](Overlay-Variables.md#episodes-airing-today-last-aired-and-finales-also-in-the-coming-soon-group). **Next Episode Already Downloaded (TV) - Show Poster** and **Next Season Premiere Already Downloaded (TV) - Show Poster** are yes/no fields; use **not equals** **true** to hide a countdown for something you already have, since shows Sonarr doesn't track have no value. For the finale type, use **equals** (`Next Finale Type (TV)` `equals` `series`). A **not equals** rule also matches items with no finale flagged because the field is absent for those items.
 
 ### Operators
 
@@ -38,7 +39,7 @@ Available operators are **equals**, **not equals**, **greater than**, **greater 
 
 Text matching ignores case. **regex** matches anywhere in the text unless you anchor it with `^` and `$`, and a pattern with a mistake in it never matches. With **in**, enter a comma-separated list such as `4k, 1080`. Spaces around the items don't matter. If a value contains a comma, **in** can't match it. If you change the operator, the value is converted to suit it, so check it before saving.
 
-Fields that hold a list, such as **Radarr Tags**, **Audio Languages (All)**, **Subtitle Languages**, **Collection** and **Plex Label**, match when any item in the list matches. **Collection** only counts collections that exist in Plex.
+Fields that hold a list, such as **Radarr Tags**, **Audio Languages (All)**, **Subtitle Languages**, **Collection**, **Plex Label** and **Seerr Requested Seasons (TV)**, match when any item in the list matches. **not equals** and **does not contain** match only when no item does. **Collection** only counts collections that exist in Plex.
 
 A rule fails when the item has no value for that field, apart from a few exceptions. **not equals** and **does not contain** match an absent field, while **exists** matches when set to `false`.
 
@@ -51,6 +52,67 @@ To match items with several versions, use `Has Multiple Versions` `equals` `true
 Movies and episodes get **Versions** from their own files. Show and season posters have no files, so they use **Has Multiple Versions** and **Multi-Version Episode Count** instead. These come from Episode Scanning, so turn on **Use episode files for quality badges** for the library. A show is true when any of its episodes (Specials left out) has more than one version. A season is true when one of its own episodes does. Season 0 (Specials) never gets a count. **Multi-Version Episode Count** is the number of such episodes. Until the first scan finishes, or when scanning is off, these fields are empty and rules on them don't match. **Test Specific Media** doesn't run the scan, so check show and season posters after a full sync. For a ready-made badge, see [Overlay Examples](Overlay-Examples.md#badge-items-with-more-than-one-version).
 
 On movie posters and episode cards, the other file details, such as **Resolution** and **Audio Format**, still describe the first version only. On show and season posters, [Episode Scanning](Episode-Scanning.md) instead rolls up **Resolution**, **HDR**, **Dolby Vision**, **HDR10+**, the video and audio codecs, **Audio Channels** and **Bit Depth** from each episode's highest-resolution version. **Audio Format** isn't rolled up.
+
+### Seerr requests
+
+The **Seerr** fields come from Seerr's request list, so they show whether someone asked for a title and where that request is up to. They are separate from download activity and from what's in Plex. They need Seerr connected under [Seerr](services/seerr.md).
+
+- **Seerr Requested** is true when at least one request covers the item, even a declined one.
+- **Seerr Request Status** is `pending`, `approved`, `declined`, `failed`, `completed` or `none`. Seerr moves a request, and each requested season, to `completed` once it's available, so `approved` means approved and not available yet.
+- **Seerr Requested Seasons (TV)** lists the requested season numbers. Declined seasons are left out.
+- **Seerr Pending Season Count (TV)** and **Seerr Approved Season Count (TV)** count the seasons waiting for approval, and the seasons approved but not available yet.
+- **Seerr Media Status** is Seerr's own availability for a requested item: `unknown`, `pending`, `processing`, `partially_available`, `available` or `deleted`. **Seerr 4K Media Status** is the same for the 4K copy. On season and episode artwork, both describe the whole show. They're empty when no request, normal or 4K, covers the item.
+- The other fields each have a 4K twin (**Seerr 4K Requested**, **Seerr 4K Request Status** and so on) that reads only 4K requests. The plain ones read only normal requests.
+
+Requests are matched to items by TMDB ID and media type, and cover every Seerr user's requests, including the ones Agregarr makes through auto-request. A show poster reads every requested season. A season poster or episode card reads only the requests for its own season, plus any request that doesn't list seasons. Items with no TMDB ID in Plex can't be matched, so their Seerr fields are empty, and a **not equals** rule matches them. When an item has more than one request or requested season, the status is the first of `pending`, `approved`, `failed`, `completed`, `declined` that any of them has.
+
+To mark anything waiting for approval:
+
+```
+Seerr Request Status equals pending
+```
+
+To mark shows with an approved season that isn't available yet:
+
+```
+Media Type (movie/show) equals show
+AND Seerr Approved Season Count (TV) greater than 0
+```
+
+Use the count rather than **Seerr Request Status** for that: a show with one season pending and another approved reads `pending`. For movies, use `Seerr Request Status` `equals` `approved`. A season moves to `completed` when Seerr's own Plex sync sees it, so expect a short lag.
+
+Agregarr reads the request list once per overlay run, and only when an enabled template uses a Seerr field. Libraries whose templates don't use them make no Seerr calls. The list is kept for 10 minutes and shared with **Test Specific Media**, so a request made in that time may not show yet. A collection sync reads it fresh.
+
+If Seerr can't be reached, or sends back an incomplete list, Agregarr leaves artwork as it is for that run, so a badge isn't removed just because Seerr was down. That covers every poster of the same kind (main, season or episode) in a library where a template for that kind uses a Seerr field. The same happens to a season or episode when Plex doesn't return its show for that run.
+
+With no Seerr connected, the fields are empty, so only **not equals**, **does not contain** and **exists** `false` rules match. **Test Specific Media** shows the values under **Condition Evaluation:**. If Seerr can't be reached there, the test still runs and the Seerr fields show as `(actual: missing)`.
+
+### Season complete
+
+This marks a season that has finished airing. It's for season posters:
+
+```
+Season Release Status (TV) - Season Poster equals complete
+```
+
+Use **equals** `complete`, not **not equals** `airing`. A **not equals** rule also matches seasons with no value, including every season of a show Sonarr doesn't track.
+
+The status is empty when every listed episode has aired but Sonarr flags no season or series finale and no later season has started. That season gets no badge until one of those changes. See [how completion is worked out](Overlay-Variables.md#season-completion-and-missing-episodes).
+
+### More seasons can be requested
+
+This marks a show you have some of, with at least one released season where Sonarr has none of the episodes that have aired. It's for show posters:
+
+```
+Released Seasons Missing (TV) - Show Poster greater than 0
+AND Downloaded equals true
+```
+
+The second rule leaves out shows Sonarr has no files for at all. A season counts as released once its first episode airs, and it counts whether Sonarr monitors it or not, so this includes seasons Sonarr is already waiting on.
+
+Both recipes only work for shows Sonarr tracks. Season posters are matched by Plex's season number, so a show that Plex numbers differently from Sonarr can get the wrong result.
+
+### Example and testing
 
 Example, a NEW banner shown only on recent movies:
 

@@ -38,11 +38,59 @@ Use **Bulk Edit** to apply the same options to a group of collections without op
 
 ## Check it worked
 
-Open one of the collections with **Edit**. The option you changed has the value you set. Visibility changes appear in Plex after the sync runs.
+Open one of the collections with **Edit**. The option you changed has the value you set. Visibility and name changes appear in Plex after the sync runs.
+
+## Add or remove "Collection" from names
+
+The **Collection Suffix** column works on Pre-Existing collections only. It's the last column.
+
+1. Change the type list to **Pre-existing Collections** and tick the rows.
+2. In the **Edit Selected** row, under **Collection Suffix**, pick **Leave As Is**, **Remove " Collection"** or **Add " Collection"**.
+3. Click **Save Changes**, then **Close**, then **Sync Collections**.
+
+    **Check:** the column reads **Leave**, **Remove** or **Add** for each row. Plex shows the new names once the sync finishes.
+
+Collections linked to a ticked row change too. **Leave As Is** stops further renaming. It doesn't undo an earlier rename. For names that are already taken or refused by Plex, see [Collection Suffix](form/basics.md#collection-suffix).
+
+## Reset sort titles
+
+**Reset Sort Titles (N)** clears the sort titles you typed in Agregarr, and replaces the ones on Pre-Existing collections. It acts straight away, without **Save Changes**, and ignores the **Edit Selected** row. There's no undo.
+
+1. Tick the rows you want to reset.
+2. Click **Reset Sort Titles (N)**. N is the number of ticked rows it can reset, including ticked rows the filters are hiding.
+
+    **Check:** your browser asks "Reset N sort titles? Sort titles set in Plex or by another tool on pre-existing collections will be replaced."
+
+3. Click **OK**.
+
+    **Check:** a message says "Sort titles reset for N collection(s). Plex updates on the next sync."
+
+4. Click **Close**, then **Sync Collections**.
+
+**Check:** once the sync finishes, open a reset collection in Plex and look at its sort title.
+
+??? note "What Reset changes"
+    - **Agregarr collections:** any **Sort Title** you typed is cleared. A promoted collection gets its numbered sort title back. A collection in the A-Z section can keep the sort title it already has in Plex, even one that came from Agregarr. If it does, type the name you want in **Sort Title** on the collection form, or change it in Plex.
+    - **Pre-Existing collections:** the sort title is replaced, including one set by hand in Plex or by another tool. A promoted collection gets its numbered sort title. Others sort by name, following [Collection Sort Format](name-collections.md#collection-sort-format).
+    - **Groups that share a sort title:** the shared base is cleared. Collections in the A-Z section go back to sorting under their own names, but some can keep the old shared sort title in Plex. See [Sort title for groups](name-collections.md#sort-title-for-groups).
+    - **Linked collections:** resetting one also resets the collections linked to it.
+
+??? note "Rows Reset leaves out"
+    Plex hubs are never counted. Neither are Pre-Existing collections that are excluded from ordering, or that Agregarr has no Plex collection for. The button is hidden when no ticked row can be reset, and while a save is finishing.
+
+## Fit the table to your screen
+
+Columns start at a width that suits their contents. Long names are cut off; hover over one to read it.
+
+- Drag the divider at the right of a column heading to resize the column.
+- Double-click the divider to fit that column again.
+- Click **Reset Column Widths** to fit them all. The button appears once you've resized a column.
+
+Your browser remembers the widths you set.
 
 ## Columns with a different name
 
-The main columns are **Users Home**, **Server Owner Home**, **Library Recommended**, **Max Items**, **Download Method**, **Request Missing Movies**, **Request Missing TV Shows** and **Create Smart Collection**. Those match the collection form. **Create Smart Collection** doesn't change **Filter to Unwatched Items Only**. These ones use different names:
+The main columns are **Users Home**, **Server Owner Home**, **Library Recommended**, **Max Items**, **Download Method**, **Request Missing Movies**, **Request Missing TV Shows**, **Create Smart Collection** and **Collection Suffix**. Those match the collection form. **Create Smart Collection** doesn't change **Filter to Unwatched Items Only**. These ones use different names:
 
 - **Sort Order** is **Item Order** on the form.
 - **Randomize Home Order** is **Shuffle position on Home/Recommended screens**.
@@ -54,7 +102,7 @@ See [Collection pages](pages.md#bulk-edit-collections) for the full list and the
 ## Variations
 
 ??? note "Hubs and Pre-Existing collections"
-    Only **Users Home**, **Server Owner Home**, **Library Recommended** and **Randomize Home Order** apply to them. Agregarr skips the other columns for these rows.
+    **Users Home**, **Server Owner Home**, **Library Recommended** and **Randomize Home Order** apply to both. **Collection Suffix** applies to Pre-Existing collections only. Agregarr skips the other columns for these rows. **Reset Sort Titles (N)** works on Pre-Existing collections, not hubs.
 
 ??? note "Collections in a rotation"
     Visibility and **Randomize Home Order** changes are saved as the collection's own settings. While the collection is in a rotation, the rotation's own Home settings apply instead; its own values come back when it leaves the rotation. See [Rotation](../appear/rotation.md).
@@ -67,7 +115,8 @@ See [Collection pages](pages.md#bulk-edit-collections) for the full list and the
 
 ## What it doesn't do
 
-- It doesn't change names, sources, libraries, **Sort Title**, posters or time restrictions. Open the collection to change those.
+- It doesn't change sources, libraries, posters or time restrictions. Open the collection to change those.
+- It doesn't let you type a name or **Sort Title**. It can only add or remove " Collection" on Pre-Existing names, and reset sort titles.
 - It doesn't delete or hide anything.
 - It doesn't send changes to Plex. The sync does that.
 

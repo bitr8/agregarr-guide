@@ -534,7 +534,7 @@ The window has one row for each collection, hub and imported collection, with on
 
 Only the columns you change are applied, and only to the ticked rows. A column you haven't touched leaves each collection unchanged. If you type a number and then empty the box, or pick a **Season Grab Order** and then go back to **-**, saving clears that setting on every ticked collection. After saving, the window stays open and the **Edit Selected** row clears.
 
-The tick box, **Collection Name** and **Library** remain visible while you scroll sideways. Clicking outside the window doesn't close it.
+The tick box, **Collection Name** and **Library** remain visible while you scroll sideways. The column headings and the **Edit Selected** row stay in view as you scroll down. Clicking outside the window doesn't close it.
 
 ### Select All
 
@@ -547,6 +547,27 @@ Unticks every row.
 ### Selected count
 
 Reads "N selected".
+
+### Reset Sort Titles (N)
+
+Appears when a ticked row can be reset. N counts those rows, including ticked rows the filters are hiding. Plex hubs aren't counted, nor are imported collections that are excluded from ordering or that Agregarr has no Plex collection for. The button is hidden while a save is finishing.
+
+Your browser asks "Reset N sort titles? Sort titles set in Plex or by another tool on pre-existing collections will be replaced." Confirming acts straight away, without **Save Changes**. A message says "Sort titles reset for N collection(s). Plex updates on the next sync." A failure reads "Failed to update NAME: error".
+
+- **Agregarr collections:** clears any typed **Sort Title**. A promoted collection gets its numbered sort title back. A collection in the A-Z section can keep the sort title it already has in Plex, even one that came from Agregarr.
+- **Imported collections:** replaces the sort title, including one set by hand in Plex.
+- **Groups that share a sort title:** clears the shared base. Collections in the A-Z section go back to sorting under their own names, but some can keep the old shared sort title in Plex.
+- **Linked collections:** reset together.
+
+Plex changes on the next sync. See [Reset sort titles](bulk-edit.md#reset-sort-titles).
+
+### Reset Column Widths
+
+Appears once you've resized a column. Puts every column back to its automatic width.
+
+### Column widths
+
+Columns start at a width that suits their contents. Drag the divider at the right of a heading to resize a column. Double-click it to fit the column again. Your browser remembers the widths you set.
 
 ### Type filter
 
@@ -568,7 +589,7 @@ Each row saves separately. A successful save says "Successfully updated N collec
 
 Click a column heading to sort by it. Click it again to reverse the order. Each row's value appears as a tick, number or text. Settings that don't apply to a row are faded.
 
-Hubs and imported collections only support **Users Home**, **Server Owner Home**, **Library Recommended** and **Randomize Home Order**. Other columns apply only to Agregarr collections and are skipped for the rest.
+Hubs and imported collections support **Users Home**, **Server Owner Home**, **Library Recommended** and **Randomize Home Order**. Imported collections also support **Collection Suffix**. Other columns apply only to Agregarr collections and are skipped for the rest.
 
 For collections in a rotation, changes to visibility or **Randomize Home Order** are saved as the collection's own settings. While the collection is in the rotation, the rotation's own Home settings apply instead; its own values come back when it leaves the rotation. An **In rotation** badge appears below the name.
 
@@ -671,6 +692,10 @@ Picks **Yes**, **No** or **-**. Same as the **Create Smart Collection** tick box
 ### Create Placeholders
 
 Picks **Yes**, **No** or **-**. On the form it is **Create placeholders for missing items**. Collections only.
+
+### Collection Suffix
+
+Picks **Leave As Is**, **Remove " Collection"**, **Add " Collection"** or **-**. The rows show **Leave**, **Remove** or **Add**. Same as **Collection Suffix** on the form. Imported collections only. Linked collections change together. The name changes in Plex on the next sync, unless Plex refuses it or the name is taken.
 
 ## Related
 

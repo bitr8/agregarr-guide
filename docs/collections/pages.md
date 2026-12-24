@@ -554,9 +554,9 @@ Appears when a ticked row can be reset. N counts those rows, including ticked ro
 
 Your browser asks "Reset N sort titles? Sort titles set in Plex or by another tool on pre-existing collections will be replaced." Confirming acts straight away, without **Save Changes**. A message says "Sort titles reset for N collection(s). Plex updates on the next sync." A failure reads "Failed to update NAME: error".
 
-- **Agregarr collections:** clears any typed **Sort Title**. A promoted collection gets its numbered sort title back. A collection in the A-Z section can keep the sort title it already has in Plex, even one that came from Agregarr.
+- **Agregarr collections:** clears any typed **Sort Title**. A promoted collection gets its numbered sort title back. A collection in the A-Z section goes back to sorting by its name. If no **Sort Title** was typed in Agregarr, one set in Plex can stay.
 - **Imported collections:** replaces the sort title, including one set by hand in Plex.
-- **Groups that share a sort title:** clears the shared base. Collections in the A-Z section go back to sorting under their own names, but some can keep the old shared sort title in Plex.
+- **Groups that share a sort title:** clears the shared base. Collections in the A-Z section go back to sorting under their own names.
 - **Linked collections:** reset together.
 
 Plex changes on the next sync. See [Reset sort titles](bulk-edit.md#reset-sort-titles).

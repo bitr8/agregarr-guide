@@ -65,7 +65,7 @@ A-Z collections sort by name. Numbers at the start of a name are read as numbers
     The same prompt works in reverse when a promoted collection's new Sort Title doesn't start with `!`. The buttons are **Yes, demote it** and **Keep Promoted**. The message remains on screen until you click one.
 
 ??? note "A collection whose sort title you set in Plex"
-    When a sort title was set in Plex and Agregarr didn't write it, a note appears under the **Sort Title** field: Edited in Plex as "VALUE". Changes here will replace it on sync. Agregarr leaves that value alone while the collection remains in the A-Z section, and the **Library** page sorts the row by it.
+    When a sort title was set in Plex and Agregarr didn't write it, a note appears under the **Sort Title** field: Edited in Plex as "VALUE". Changes here will replace it on sync. Agregarr leaves that value alone while the collection remains in the A-Z section, and the **Library** page sorts the row by it. Groups and **Multiple Sources** collections are different: once you've cleared their **Sort Title**, each sync replaces a sort title typed in Plex.
 
     Promoting the collection replaces your value with Agregarr's numbered sort title. After changing a sort title in Plex, run **Discover Existing Collections & Hubs** so Agregarr picks up the new value.
 

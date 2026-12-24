@@ -119,7 +119,7 @@ A separator gets the base exactly as typed, so it sorts directly before its coll
 
 Default: hidden. An orange line under **Sort Title** that reads `Edited in Plex as "{value}". Changes here will replace it on sync.`
 
-It appears when someone sets a sort title in Plex that differs from the one Agregarr would write. The box shows Plex's value. Leave it unchanged and an A-Z collection keeps the value set in Plex. Type a new one and Agregarr writes it on the next sync. A promoted collection gets its positional sort title written back on the next sync.
+It appears when someone sets a sort title in Plex that differs from the one Agregarr would write. The box shows Plex's value. Leave it unchanged and an A-Z collection keeps the value set in Plex. Groups and **Multiple Sources** collections are different: once you've cleared their **Sort Title**, each sync replaces a sort title typed in Plex. Type a new one and Agregarr writes it on the next sync. A promoted collection gets its positional sort title written back on the next sync.
 
 ### Collection Sort Format {#collection-sort-format}
 

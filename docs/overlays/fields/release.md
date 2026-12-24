@@ -2,7 +2,7 @@
 
 Release dates, day counts, and Coming Soon state for movies and shows. TV air dates, finales, and seasons are on the TV dates page (not written yet). See [how to read an entry](index.md#how-to-read-an-entry).
 
-Movie dates follow **Watch Provider Region** under **Settings > General**. If that country has no date of a type, Agregarr uses the earliest date of that type from any country. Season and episode artwork don't get the release dates or day counts on this page.
+Movie dates follow **Watch Provider Region** under **Settings > General**. If that country has no date of a type, Agregarr uses the earliest date of that type from any country. Season and episode artwork don't get the release dates or day counts on this page, except the **Specials** season of a show that's only in Plex as a placeholder.
 
 ## Release dates
 

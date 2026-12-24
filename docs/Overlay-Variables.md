@@ -87,14 +87,18 @@ On an episode card, both numbers come from Plex, so Specials show season `0` (`S
 
 Season and episode artwork get the today, last aired, finale and next undownloaded fields for their own season or episode, plus some fields of their own. See [the next section](#episodes-airing-today-last-aired-and-finales-also-in-the-coming-soon-group).
 
+They also get the show's **In Sonarr**, **Is Monitored** and **Sonarr Tags**. These describe the whole show, not the season: a season you've unmonitored in Sonarr still reads as monitored when the show is. If Sonarr can't be reached, artwork whose templates use them is left as it is until the next run.
+
 They don't get:
 
 - the release date variables
 - the next episode and next season dates and countdowns, or **Days Since Next Season Premiered (TV)**
 - **Next Episode Already Downloaded (TV) - Show Poster** and **Next Season Premiere Already Downloaded (TV) - Show Poster**
-- **Missing Episode Count (TV)**, **Is Monitored**, **In Sonarr** and **Sonarr Tags**
+- **Missing Episode Count (TV)**
 
-Those stay empty there. A template that displays one is skipped, but a **not equals** rule on one still matches. **Downloaded** isn't checked against Sonarr on season and episode artwork, so it reads `true` for anything that isn't a placeholder. **Total Seasons (TV)** and the show's TMDB details carry over from the show.
+The exception is a show that's only in Plex as a placeholder. Its **Specials** season stands in for the show, so it gets the first two groups in that list. It needs [a poster of its own](Placeholders.md#the-specials-season) to get overlays at all.
+
+Otherwise, those fields stay empty. A template that displays one is skipped, but a **not equals** rule on one still matches. **Downloaded** isn't checked against Sonarr on season and episode artwork, so it reads `true` for anything that isn't a placeholder. **Total Seasons (TV)** and the show's TMDB details carry over from the show.
 
 ---
 

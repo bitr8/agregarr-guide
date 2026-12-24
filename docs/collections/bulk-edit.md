@@ -70,9 +70,9 @@ Collections linked to a ticked row change too. **Leave As Is** stops further ren
 **Check:** once the sync finishes, open a reset collection in Plex and look at its sort title.
 
 ??? note "What Reset changes"
-    - **Agregarr collections:** any **Sort Title** you typed is cleared. A promoted collection gets its numbered sort title back. A collection in the A-Z section can keep the sort title it already has in Plex, even one that came from Agregarr. If it does, type the name you want in **Sort Title** on the collection form, or change it in Plex.
+    - **Agregarr collections:** any **Sort Title** you typed is cleared. A promoted collection gets its numbered sort title back. A collection in the A-Z section goes back to sorting by its name. If you never typed a **Sort Title** for it in Agregarr, a sort title set in Plex can stay. To replace one that's stuck, type a different **Sort Title** on the collection form and save, then clear the box, save again and sync.
     - **Pre-Existing collections:** the sort title is replaced, including one set by hand in Plex or by another tool. A promoted collection gets its numbered sort title. Others sort by name, following [Collection Sort Format](name-collections.md#collection-sort-format).
-    - **Groups that share a sort title:** the shared base is cleared. Collections in the A-Z section go back to sorting under their own names, but some can keep the old shared sort title in Plex. See [Sort title for groups](name-collections.md#sort-title-for-groups).
+    - **Groups that share a sort title:** the shared base is cleared. Collections in the A-Z section go back to sorting under their own names. See [Sort title for groups](name-collections.md#sort-title-for-groups).
     - **Linked collections:** resetting one also resets the collections linked to it.
 
 ??? note "Rows Reset leaves out"

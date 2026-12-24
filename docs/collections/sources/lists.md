@@ -329,11 +329,13 @@ Trakt, IMDb and Letterboxd each have a **Random Lists** sub-type. TMDB has one a
 
 **How a list is chosen:**
 
-- If you've configured your own pool, Agregarr uses that. Otherwise, it looks for lists itself. If that fails, built-in lists are used for IMDb, Letterboxd and TMDB, in movie libraries only.
+- If you've configured your own pool, Agregarr uses that. Otherwise, it looks for lists itself. In movie libraries, a few built-in IMDb lists are always in the mix, and built-in Letterboxd and TMDB lists are used if the search fails. TV libraries have no built-in lists.
 - For Trakt, IMDb and Letterboxd, a list needs at least 4 titles that exist in your library before it can be picked.
 - A collection won't pick the list used by its previous sync unless that's the only list left.
 - Separate random-list collections avoid choosing the same list during one sync while unused lists remain.
 - **Random Lists** for Letterboxd and TMDB only work with movie libraries. Trakt and IMDb work with either.
+
+**Skip news-style lists.** Some of the IMDb lists Agregarr finds are news, such as "What's New on Netflix", TV and streaming calendars and festival guides. Tick **Skip news-style lists** on the collection form to leave them out. It's off by default, and only appears for IMDb **Random Lists**, including inside **Multiple Sources**. It goes by the list's title, so an unusual title can still get through; use an `exclude=` line for those. Lists in your own `imdb.txt` are never skipped while that file is enabled. In a TV library, if every list found is news, the collection has no list to pick for that sync.
 
 **Your own pool.** The `random-lists` folder inside the Agregarr config folder contains `trakt.txt`, `tmdb.txt`, `imdb.txt` and `letterboxd.txt`. These files are created on first start. In a standard Docker setup, the folder is `/app/config/random-lists/`.
 

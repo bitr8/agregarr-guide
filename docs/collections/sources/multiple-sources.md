@@ -242,7 +242,7 @@ Agregarr builds the pool in the following order and uses the first one that has 
 
 1. Your own file. Edit `random-lists/trakt.txt`, `random-lists/tmdb.txt`, `random-lists/imdb.txt` or `random-lists/letterboxd.txt` in your Agregarr config folder. Set `enabled=true` and add one URL per line. The files include example URLs that become active once enabled, so remove any you don't want.
 2. Lists Agregarr finds by itself. These refresh every 30 days, with a failed search retried after 4 hours. For TMDB in a movie library, Agregarr instead picks from TMDB collections containing films in your library. That pool is rebuilt every 7 days.
-3. A short built-in set of movie lists. Agregarr only uses this when the search returns nothing.
+3. A short built-in set of movie lists, used when the search returns nothing. For IMDb in a movie library, these are always added to the lists Agregarr finds.
 
 To leave a list out of the rotation, add an `exclude=URL` line to the file. This works even when `enabled` is false and applies to every pool above.
 
